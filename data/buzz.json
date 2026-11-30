@@ -1945,9 +1945,9 @@
 "guid": "e2a3e5d0-e783-11f1-8473-1b2cc25ad7b4"
 }
 ],
-"updated": "2026-11-29T13:23:34.447788+00:00",
+"updated": "2026-11-30T15:28:39.497403+00:00",
 "log": [
-"run 2026-11-29T13:23 model claude-haiku-5-5",
+"run 2026-11-30T15:28 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 190 episodes in feed",
 "FantasyPros Dynasty: 422 episodes in feed",
 "FantasyPros Dynasty | Dynasty Trade Deadline Targets: 3 Win-Now Buys & 3 Players t: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
@@ -1958,8 +1958,8 @@
 "Fantasy Football Today Dynasty: 262 episodes in feed",
 "Fantasy Football Today Dynasty | BEST Dynasty Trade Targets for Championship Contenders!: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Under The Helmet: 600 episodes in feed",
+"Under The Helmet | Tre McBride Saved by Garbage Time, Streaming Michael Mayer, : failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Under The Helmet | Best Fantasy Offenses Draft for the Rest of Season with Tim : failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
-"Under The Helmet | Cam Skattebo, Darren Waller, Ladd McConkey: The Pivotal Play: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
-"Under The Helmet | Thanksgiving, Giving Thanks for Fantasy, Jonah Coleman with : failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
+"Under The Helmet | Cam Skattebo, Darren Waller, Ladd McConkey: The Pivotal Play: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
 ]
 }
