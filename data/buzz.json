@@ -1945,21 +1945,22 @@
 "guid": "e2a3e5d0-e783-11f1-8473-1b2cc25ad7b4"
 }
 ],
-"updated": "2026-12-01T22:37:07.325911+00:00",
+"updated": "2026-12-03T03:48:40.262228+00:00",
 "log": [
-"run 2026-12-01T22:37 model claude-haiku-5-5",
-"Fantasy Footballers Dynasty: 190 episodes in feed",
+"run 2026-12-03T03:48 model claude-haiku-5-5",
+"Fantasy Footballers Dynasty: 191 episodes in feed",
+"Fantasy Footballers Dynasty | Dynasty Dilemmas + Murky Outlooks, Aw Shoughs! - Dynasty Fan: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "FantasyPros Dynasty: 422 episodes in feed",
 "FantasyPros Dynasty | Dynasty Trade Deadline Targets: 3 Win-Now Buys & 3 Players t: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
-"Dynasty Nerds: 984 episodes in feed",
+"Dynasty Nerds: 985 episodes in feed",
+"Dynasty Nerds | Trade These Players Before They Plummet | Dynasty Fantasy Fo: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Dynasty Nerds | The Wayback Machine! (Dynasty Quiz) | Dynasty Fantasy Footba: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Dynasty Nerds | The Biggest Dynasty Risers and Fallers | Dynasty Fantasy Foo: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
-"Dynasty Nerds | Too High, Too Low, or Just Right? | Dynasty Fantasy Football: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Fantasy Football Today Dynasty: 262 episodes in feed",
 "Fantasy Football Today Dynasty | BEST Dynasty Trade Targets for Championship Contenders!: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Under The Helmet: 600 episodes in feed",
+"Under The Helmet | Evolving Player-Situation Opinions with Tim Torch: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Under The Helmet | Tom Jackson, Joe Milton, Dynasty Trade Deadlines: The Best o: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
-"Under The Helmet | Tre McBride Saved by Garbage Time, Streaming Michael Mayer, : failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
-"Under The Helmet | Best Fantasy Offenses Draft for the Rest of Season with Tim : failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
+"Under The Helmet | Tre McBride Saved by Garbage Time, Streaming Michael Mayer, : failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
 ]
 }
