@@ -573,6 +573,14 @@
 "takes": 0,
 "raw": 0,
 "v": 3
+},
+"38f026ef-42e3-468b-bf20-ceb10316cf93": {
+"show": "Under The Helmet",
+"title": "Tony Pollard, Khalil Shakir, Kyle Pitts: The Pivotal Player Review for Week 13",
+"date": "2026-12-07T08:15:00+00:00",
+"takes": 0,
+"raw": 2,
+"v": 3
 }
 },
 "takes": [
@@ -2913,21 +2921,15 @@
 "guid": "b95e095c-e8ce-11f1-b64d-dfd139e825e1"
 }
 ],
-"updated": "2026-12-06T13:28:45.213239+00:00",
+"updated": "2026-12-07T15:18:14.417794+00:00",
 "log": [
-"run 2026-12-06T13:28 model claude-haiku-5-5",
+"run 2026-12-07T15:18 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 191 episodes in feed",
 "FantasyPros Dynasty: 423 episodes in feed",
 "Dynasty Nerds: 987 episodes in feed",
-"Dynasty Nerds | 2026 Rookie Redraft | Dynasty Fantasy Football Podcast Ep. 9: 53 MB, 902 segments in 163s",
-"  -> 4 takes kept of 16",
-"Dynasty Nerds | Dynasty Mailbag | Dynasty Fantasy Football Podcast Ep. 955: 61 MB, 1189 segments in 190s",
-"  -> 2 takes kept of 9",
 "Fantasy Football Today Dynasty: 263 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Best Fantasy Offenses Draft for the Rest of Season with Tim : 19 MB, 297 segments in 69s",
-"  -> 0 takes kept of 2",
-"Under The Helmet | Cam Skattebo, Darren Waller, Ladd McConkey: The Pivotal Play: 23 MB, 343 segments in 86s",
-"  -> 0 takes kept of 0"
+"Under The Helmet | Tony Pollard, Khalil Shakir, Kyle Pitts: The Pivotal Player : 20 MB, 249 segments in 52s",
+"  -> 0 takes kept of 2"
 ]
 }
