@@ -588,7 +588,9 @@ export function asset(L, key) {
   const f = L.fc.byId.get(id);
   const fc = f?.value || 0;
   const t = L.tatMap?.get(id);
-  const tat = t != null ? t : Math.min(fc * 0.5, 600);
+  // not in Sanderson's list: usually a low-value player he doesn't rank, so half the market capped low. But a player
+  // the market prices like a 1st can't be someone he left out on purpose (a parsing gap, say): use the market price.
+  const tat = t != null ? t : fc >= 2500 ? fc : Math.min(fc * 0.5, 600);
   return {
     key, id, name: p.full_name || f?.name || id, pos: p.position || f?.pos || '?', team: p.team || '', age: f?.age ?? p.age ?? null,
     fc, tat, tatRank: L.tatRank?.get(id) ?? null, tatMove: L.tatMove?.get(id) || '', inj: p.injury_status || '', trend: f?.trend || 0,

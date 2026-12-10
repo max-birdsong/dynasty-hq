@@ -45,8 +45,9 @@ export function tierKey(line) {
   if (/4 OR BELOW/.test(seg)) return 'R4';
   for (const [re, k] of [[/"LATE" ?1/, 'L1'], [/"EARLY" ?2/, 'E2'], [/"BASE" ?2/, 'B2'], [/"LATE" ?2/, 'L2'],
     [/"EARLY" ?3/, 'E3'], [/"BASE" ?3/, 'B3'], [/"LATE" ?3/, 'L3']]) if (re.test(seg)) return k;
-  const m = seg.match(/VALUE = ([\d.]+) BASE 1/);
-  if (m) return 'X' + parseFloat(m[1]);
+  // "Value = 3 Base 1sts", also "3.5+", "3-4" or "3 to 4" (a range takes its midpoint)
+  const m = seg.match(/VALUE = ([\d.]+)\s*\+?\s*(?:(?:-|–|TO)\s*([\d.]+)\s*\+?\s*)?BASE 1/);
+  if (m) return 'X' + (m[2] ? (parseFloat(m[1]) + parseFloat(m[2])) / 2 : parseFloat(m[1]));
   return null;
 }
 
@@ -54,7 +55,7 @@ const ROW = /^\s*(\d{1,3})\s+(.+?)\s{2,}(QB|RB|WR|TE)(?:\s+([A-Z]{2,3})\b)?\s*(.
 const MOVE = /(Up|Down) \d+ Tiers?|New Add|Returning/i;
 
 export function parseLines(lines) {
-  const rows = []; let tier = null; let stop = false; let lower = false, island = false;
+  const rows = [], pending = []; let tier = null; let stop = false; let lower = false, island = false;
   for (const raw of lines) {
     const line = normQuotes(raw);
     if (/REMOVED FROM RANKINGS/i.test(line)) stop = true;
@@ -66,6 +67,10 @@ export function parseLines(lines) {
     // half-tier island: a group sitting between this tier and the next
     if (/HALF-TIER ISLAND/i.test(line)) { island = true; continue; }
     const m = line.match(ROW);
+    // rows above the first tier header we can read (a new top-tier label, say) would otherwise be dropped silently,
+    // which loses the very top of the rankings: hold them and put them at the top of the first tier found
+    if (m && !tier) { pending.push(m); continue; }
+    if (tier && pending.length) { for (const pm of pending) rows.push({ rank: +pm[1], name: pm[2].trim(), pos: pm[3], team: pm[4] || '', tier, move: '', aboveTier: true }); pending.length = 0; }
     if (m && tier) {
       const rest = m[5] || '';
       const mv = (rest.match(MOVE) || [''])[0];

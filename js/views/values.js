@@ -32,6 +32,8 @@ export default function valuesView() {
     try {
       const rows = /\.pdf$/i.test(f.name) ? await readPdf(f) : parseCsv(await f.text());
       if (rows.length < 50) throw new Error(`only found ${rows.length} players. Is this the TAT rankings PDF?`);
+      const top = Math.min(...rows.map(r => r.rank)), gaps = []; for (let i = 1; i <= Math.min(30, Math.max(...rows.map(r => r.rank))); i++) if (!rows.some(r => r.rank === i)) gaps.push(i);
+      if (top > 1 || gaps.length) toast(`Heads up: ranks ${gaps.join(', ')} weren't read from the file. Check the top of the list.`, 'err');
       const lbl = label.value || f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' ');
       addTatSet(rows, lbl);
       refreshValues();
