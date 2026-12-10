@@ -702,7 +702,12 @@ export function computePower(L) {
     t.playoff = s.playoff; t.title = s.title; t.bye = s.bye; t.final = s.final; t.expWins = s.wins; t.expSeed = s.seed;
     const g = t.wins + t.losses + t.ties;
     t.winPct = g ? (t.wins + 0.5 * t.ties) / g : 0.5;
-    t.mode = (t.winPct >= rules.contenderWinPct || (t.playoff ?? 0) >= 0.6) ? 'contend'
+    // Late in the season the simulator's playoff odds say who's in far better than win %: a 5-8 team that's
+    // already out is a seller whatever its record, and a 7-6 team that's locked in is buying.
+    const late = M.week >= L.playoffStart - 5 && t.playoff != null;
+    t.mode = late
+      ? (t.playoff >= 0.5 ? 'contend' : t.playoff <= 0.05 ? 'rebuild' : 'middle')
+      : (t.winPct >= rules.contenderWinPct || (t.playoff ?? 0) >= 0.6) ? 'contend'
       : (t.winPct <= rules.rebuilderWinPct && (t.playoff ?? 0) < 0.3) ? 'rebuild' : 'middle';
   }
   const rank = (k) => { [...L.teams].sort((a, b) => b[k] - a[k]).forEach((t, i) => t[k + 'Rank'] = i + 1); };
