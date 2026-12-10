@@ -3401,25 +3401,15 @@
 "guid": "a0844e14-4176-4faf-8141-1ef3bbf76078"
 }
 ],
-"updated": "2026-12-09T17:55:01.834550+00:00",
+"updated": "2026-12-10T19:41:16.957677+00:00",
 "log": [
-"run 2026-12-09T17:55 model claude-haiku-5-5",
+"run 2026-12-10T19:41 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 192 episodes in feed",
-"Fantasy Footballers Dynasty | Dynasty Differences + Blind Comparisons, High Step Takes | D: 54 MB, 619 segments in 201s",
-"  -> 4 takes kept of 14",
 "FantasyPros Dynasty: 424 episodes in feed",
-"FantasyPros Dynasty | The 2027 Dynasty Offseason Blueprint: 6 Trade Targets & Rost: 61 MB, 1199 segments in 244s",
-"  -> 4 takes kept of 10",
-"Dynasty Nerds: 990 episodes in feed",
-"Dynasty Nerds | These Player's Value Will JUMP in 2027 | Dynasty Fantasy Foo: 60 MB, 1541 segments in 227s",
-"  -> 3 takes kept of 11",
-"Dynasty Nerds | Updated 2027 Rookie Mock Draft | Dynasty Fantasy Football Po: 62 MB, 956 segments in 192s",
-"  -> 0 takes kept of 0",
+"Dynasty Nerds: 991 episodes in feed",
+"Dynasty Nerds | Buy These Vets NOW | Dynasty Fantasy Football Podcast Ep. 96: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'",
 "Fantasy Football Today Dynasty: 264 episodes in feed",
-"Fantasy Football Today Dynasty | Dynasty QB DEEP DIVE- Cam Ward, Bryce Young, Shedeur Sanders: 73 MB, 594 segments in 190s",
-"  -> 5 takes kept of 20",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Top Offseason Stash Players, Avoid Players (Quarterbacks, Ru: 25 MB, 632 segments in 98s",
-"  -> 3 takes kept of 11"
+"Under The Helmet | Joe Milton vs. Anthony Richardson, Are the Rams/Seahawks Out: failed at transcribe: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
 ]
 }
