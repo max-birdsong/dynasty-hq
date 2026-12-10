@@ -27,7 +27,7 @@ export function defaultState() {
       sim: { useCalibration: true, teamAdj: true, sdWeek: 0.17, sdSeason: 0.06, horizonSd: 0.05, baseRateWeight: 0, fitPlayoffs: true, injRates: { QB: 0.02, RB: 0.05, WR: 0.035, TE: 0.035 }, injRecover: 0.35 },
       adj: { pct: 0.6982, base: 753, scalar: 0.23 },
       rules: {
-        minTatGain: 300, rebuilderFcMargin: 0.05, contenderMaxDrop: 0.3, myMaxDrop: 1.0,
+        minTatGain: 300, rebuilderFcMargin: 0.05, ktcMinMargin: -0.05, contenderMaxDrop: 0.3, myMaxDrop: 1.0,
         oldRbAge: 26.5, rebuildMaxAge: 28, contenderWinPct: 0.5, rebuilderWinPct: 0.375,
       },
       targets: [], untouchable: [],

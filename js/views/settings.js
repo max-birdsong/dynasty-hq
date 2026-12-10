@@ -41,6 +41,7 @@ export default function settingsView() {
     h('div', { class: 'grid g3', style: { marginTop: '8px' } },
       num(st.rules, 'minTatGain', 'Minimum total gain to suggest', 50),
       num(st.rules, 'rebuilderFcMargin', 'Rebuilder FC win (share of deal)', 0.01, '0.05 = they win by 5%'),
+      num(st.rules, 'ktcMinMargin', 'Partner may lose on KTC (share of deal)', 0.01, '-0.05 = he can be down 5% on KeepTradeCut'),
       num(st.rules, 'contenderMaxDrop', 'Contender may lose (pts/wk)', 0.1),
       num(st.rules, 'rebuildMaxAge', 'Rebuilders only take players younger than', 0.5, 'Age for a WR; shifts with career length: +6.5 for QBs, -2 for RBs, +1 for TEs'),
       num(st.rules, 'oldRbAge', 'Old RB age (only to contenders)', 0.5),

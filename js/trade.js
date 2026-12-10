@@ -180,6 +180,14 @@ export function checkRules(L, partner, r) {
   const asked = want === 'dump' ? (r.them ? r.them.rosAfter < r.them.rosBefore : true) : want && r.give.some(a => !a.pick) && r.give.every(a => a.pick || (want === 'vets' ? true : want === 'youth' ? (a.age || 30) <= 24 : a.pos === want));
   const need = want === 'dump' && asked ? -0.1 * Math.max(r.fc.A, r.fc.B) : mode === 'rebuild' && !tankHelp && !asked ? R.rebuilderFcMargin * Math.max(r.fc.A, r.fc.B) : 0;
   if (r.fc.partnerMargin < need) f.push({ bad: true, msg: mode === 'rebuild' && need > 0 ? `Rebuilder needs a clear FC win (≥ +${Math.round(need)})` : 'Partner loses on FantasyCalc' });
+  // KeepTradeCut too: FantasyCalc is built from real trades, which only happen when someone has a need, so a package
+  // of spare parts can price fine there while every owner ranking the players says it's a lowball. KTC reflects how
+  // people rank players, so a deal has to come out roughly even on both to have a real chance.
+  if (M.calcs?.ktc && want !== 'dump') {
+    const ke = calcEdge(L, r.give, r.get, 'ktc'); r.ktcEdge = ke;
+    const kmin = R.ktcMinMargin ?? -0.05;
+    if (ke != null && !isNaN(ke) && ke < kmin) f.push({ bad: true, msg: `Partner loses on KTC (${Math.round(ke * 100)}%)` });
+  }
   if (mode === 'rebuild' && !asked) {
     for (const a of r.give) if (tooOldFor(a, R)) f.push({ bad: true, msg: `${a.name} is ${Math.floor(a.age)}: too few years left for a rebuilder` });
   }
@@ -473,6 +481,7 @@ export function suggest(L, { partners = null, limit = 30, poolSize = 16, exactTo
         const asked = want && g.every(fits);
         const need = want === 'dump' && asked ? -0.1 * fc.B : onBlock || tankHelp || asked ? 0 : (p.mode === 'rebuild' ? R.rebuilderFcMargin : 0.03) * Math.max(fc.A, fc.B);
         if (fc.partnerMargin < need || (!trimmed && fc.partnerMargin > need + 0.3 * fc.B + 400)) continue;
+        if (M.calcs?.ktc && !(want === 'dump' && asked)) { const ke = calcEdge(L, g, t, 'ktc'); if (ke != null && !isNaN(ke) && ke < (R.ktcMinMargin ?? -0.05)) continue; }
         if (!asked && p.mode === 'rebuild' && g.some(a => tooOldFor(a, R))) continue;
         if (!asked && p.mode !== 'contend' && g.some(a => a.pos === 'RB' && (a.age || 0) >= R.oldRbAge)) continue;
         // long-term part as of the off-season (this season's production is counted separately, via winNowValue)
