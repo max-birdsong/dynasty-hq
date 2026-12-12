@@ -677,6 +677,14 @@
 "takes": 0,
 "raw": 3,
 "v": 3
+},
+"587c1d44-1b34-48aa-a2d0-785d959bc614": {
+"show": "Under The Helmet",
+"title": "Kyle Monangai, Jameson Williams, Carnell Tate: Week 14 Pivotal Players",
+"date": "2026-12-12T08:48:00+00:00",
+"takes": 1,
+"raw": 2,
+"v": 3
 }
 },
 "takes": [
@@ -3607,23 +3615,33 @@
 "audio": "https://pscrb.fm/rss/p/mgln.ai/e/1385/injector.simplecastaudio.com/f9bf8f69-2f80-4e8c-b894-36a913357b20/episodes/a8ff54b1-5260-401c-a48a-f25d02cebf17/audio/128/default.mp3?aid=rss_feed&awCollectionId=f9bf8f69-2f80-4e8c-b894-36a913357b20&awEpisodeId=a8ff54b1-5260-401c-a48a-f25d02cebf17&feed=iZeauK7Q",
 "link": "https://bleav.com/shows/dynasty-fantasy-football-under-the-helmet/?post_type=gp_podcast_episode&p=1032",
 "guid": "3c061e08-d78a-41d3-85d5-4779680d7801"
+},
+{
+"pid": "5001",
+"player": "Dalton Schultz",
+"stance": "sell",
+"quote": "Dalton Schultz, his contract is such that he begins to get pricey and he could actually be someone that is released",
+"t": 901,
+"price": null,
+"price_dir": null,
+"speaker": "Chad Parsons",
+"show": "Under The Helmet",
+"episode": "Kyle Monangai, Jameson Williams, Carnell Tate: Week 14 Pivotal Players",
+"date": "2026-12-12T08:48:00+00:00",
+"audio": "https://pscrb.fm/rss/p/mgln.ai/e/1385/injector.simplecastaudio.com/f9bf8f69-2f80-4e8c-b894-36a913357b20/episodes/fa1a2789-5f99-417a-a60f-cb1f317d58f9/audio/128/default.mp3?aid=rss_feed&awCollectionId=f9bf8f69-2f80-4e8c-b894-36a913357b20&awEpisodeId=fa1a2789-5f99-417a-a60f-cb1f317d58f9&feed=iZeauK7Q",
+"link": "https://bleav.com/shows/dynasty-fantasy-football-under-the-helmet/?post_type=gp_podcast_episode&p=1033",
+"guid": "587c1d44-1b34-48aa-a2d0-785d959bc614"
 }
 ],
-"updated": "2026-12-11T20:50:47.002645+00:00",
+"updated": "2026-12-12T19:38:54.730739+00:00",
 "log": [
-"run 2026-12-11T20:50 model claude-haiku-5-5",
+"run 2026-12-12T19:38 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 192 episodes in feed",
 "FantasyPros Dynasty: 424 episodes in feed",
 "Dynasty Nerds: 992 episodes in feed",
-"Dynasty Nerds | Pick Your Poison | Dynasty Fantasy Football Podcast Ep. 967: 35 MB, 533 segments in 103s",
-"  -> 4 takes kept of 11",
-"Dynasty Nerds | Buy These Vets NOW | Dynasty Fantasy Football Podcast Ep. 96: 39 MB, 961 segments in 144s",
-"  -> 4 takes kept of 10",
 "Fantasy Football Today Dynasty: 264 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Top Offseason Stash Players, Avoid Players (Wide Receivers, : 20 MB, 544 segments in 77s",
-"  -> 3 takes kept of 9",
-"Under The Helmet | Joe Milton vs. Anthony Richardson, Are the Rams/Seahawks Out: 25 MB, 354 segments in 85s",
-"  -> 0 takes kept of 3"
+"Under The Helmet | Kyle Monangai, Jameson Williams, Carnell Tate: Week 14 Pivot: 25 MB, 627 segments in 56s",
+"  -> 1 takes kept of 2"
 ]
 }
