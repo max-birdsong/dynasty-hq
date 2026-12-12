@@ -25,7 +25,7 @@ export default async function ownersView(id, ownerId) {
   if (lb.length >= 3) root.append(h('div', { class: 'panel' }, h('h2', {}, 'Who wins their trades?'),
     h('div', { class: 'muted small', style: { marginBottom: '8px' } }, "Every completed trade this season and last. \"At the time\" uses market values from the week of the trade (DynastyProcess weekly history, put on the FantasyCalc scale), so later injuries and breakouts don't count. \"Today\" is hindsight. W-L-E = won / lost / even (within 5% of the deal); avg = value gained per trade."),
     table([
-      { key: 'owner', label: 'Owner', n: false, fmt: (v, r) => r.isMe ? h('b', {}, v) : h('a', { href: `#/owners/${L.id}/${r.oid}` }, v) },
+      { key: 'owner', label: 'Owner', n: false, fmt: (v, r) => r.isMe ? h('b', {}, v) : h('a', { href: `#/owner/${r.oid}`, title: 'Owner profile' }, v) },
       { key: 'n', label: 'Trades', n: true },
       { key: 'tp', label: 'Market at the time', n: true, sort: r => r.then?.pct, fmt: (v, r) => recStr(r.then) + pctStr(r.then) },
       { key: 'ta', label: 'avg', n: true, sort: r => r.then?.avg, fmt: (v, r) => avgCell(r.then) },
@@ -136,7 +136,7 @@ function card(L, p, S) {
     others.length ? h('div', { class: 'small muted', style: { marginTop: '6px' } }, 'Also in: ', others.map(x => h('a', { href: `#/owners/${x.id}/${t.ownerId}`, style: { marginRight: '6px' } }, x.nick))) : '',
   ];
   return h('div', { class: 'card' + (t.isMe ? ' me' : ''), id: 'o-' + t.ownerId },
-    h('div', { class: 'row spread' }, h('div', {}, h('h2', { style: { margin: 0 } }, t.owner), h('div', { class: 'muted small' }, `${t.wins}-${t.losses} · playoff ${Math.round((t.playoff || 0) * 100)}% · core age ${fmt(t.coreAge, 1)}`)), modeTag(t.mode)),
+    h('div', { class: 'row spread' }, h('div', {}, h('h2', { style: { margin: 0 } }, t.isMe ? t.owner : h('a', { href: `#/owner/${t.ownerId}`, title: 'Owner profile: all his leagues, draft habits, portfolio' }, t.owner)), h('div', { class: 'muted small' }, `${t.wins}-${t.losses} · playoff ${Math.round((t.playoff || 0) * 100)}% · core age ${fmt(t.coreAge, 1)}`)), modeTag(t.mode)),
     h('div', { class: 'row', style: { margin: '8px 0', gap: '4px' } },
       ['QB', 'RB', 'WR', 'TE'].map(k => h('span', { class: 'pill', title: `${k} starters rank ${rk[k]} of ${L.teams.length}`, style: { color: p.needs.includes(k) ? 'var(--neg)' : p.surplus.includes(k) ? 'var(--pos)' : '' } }, `${k} ${rk[k]}`)),
       p.tags.map(x => h('span', { class: 'tag' }, x))),
