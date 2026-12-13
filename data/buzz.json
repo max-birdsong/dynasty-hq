@@ -3633,15 +3633,13 @@
 "guid": "587c1d44-1b34-48aa-a2d0-785d959bc614"
 }
 ],
-"updated": "2026-12-12T19:38:54.730739+00:00",
+"updated": "2026-12-13T19:04:21.436521+00:00",
 "log": [
-"run 2026-12-12T19:38 model claude-haiku-5-5",
+"run 2026-12-13T19:04 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 192 episodes in feed",
 "FantasyPros Dynasty: 424 episodes in feed",
 "Dynasty Nerds: 992 episodes in feed",
 "Fantasy Football Today Dynasty: 264 episodes in feed",
-"Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Kyle Monangai, Jameson Williams, Carnell Tate: Week 14 Pivot: 25 MB, 627 segments in 56s",
-"  -> 1 takes kept of 2"
+"Under The Helmet: 600 episodes in feed"
 ]
 }
