@@ -44,15 +44,56 @@ export default async function draftView() {
   const root = h('div');
   const y = String(+M.season + 1);
   const picks = myPicks(y);
-  root.append(summary(picks, y), picksPanel(picks, y));
+  const lgBox = h('div', {}, leagueBoard(y, null));
+  root.append(summary(picks, y), lgBox, picksPanel(picks, y));
   const boardBox = h('div', {}, h('div', { class: 'panel muted small' }, 'Loading the rookie draft scan…')), mates = h('div');
   root.append(boardBox, mates);
   load().then(D => {
     if (!D) { boardBox.replaceChildren(h('div', { class: 'panel' }, h('h2', {}, 'Class board'), empty('The rookie draft scan has not run yet (it runs weekly on Tuesdays, or start it from GitHub Actions: "Rookie draft scan").'))); return; }
+    const A = D?.adp?.[y]?.sf || D?.adp?.[y + 'm']?.sf;
+    if (A) lgBox.replaceChildren(leagueBoard(y, A));
     boardBox.replaceChildren(board(D, picks, y));
     mates.replaceChildren(matesPanel(D));
   });
   return root;
+}
+
+// ---------- each league's draft board ----------
+// Projected order: teams sorted by their expected slot from the simulator (max PF for non-playoff teams), linear
+// rounds. Each cell shows who owns that pick now, highlighted when it's yours, and the consensus player there.
+let boardLeague = null;
+function leagueBoard(y, A) {
+  const box = h('div', { class: 'panel' });
+  const ls = M.leagues;
+  boardLeague ||= ls.find(L => (L.me.picks || []).some(k => k.startsWith(`k:${y}:1:`)))?.id || ls[0]?.id;
+  const draw = () => {
+    const L = ls.find(x => x.id === boardLeague) || ls[0];
+    const n = L.teams.length, rounds = L.draftRounds || 4;
+    const exp = t => { const d = L.slotDist?.[t.rid] || []; let e = 0, tot = 0; d.forEach((p, s) => { if (s) { e += s * p; tot += p; } }); return tot ? e / tot : 99; };
+    const order = [...L.teams].sort((a, b) => exp(a) - exp(b));
+    const ownerOf = {}; for (const t of L.teams) for (const k of t.picks || []) { const [, py, rd, orig] = k.split(':'); if (py === y) ownerOf[rd + ':' + orig] = t; }
+    const byAdp = A ? [...A.players].sort((a, b) => a.adp - b.adp) : [];
+    const mineN = order.reduce((c, t) => c + Array.from({ length: rounds }, (_, r) => ownerOf[(r + 1) + ':' + t.rid] === L.me).filter(Boolean).length, 0);
+    const cell = (rd, slot, t) => {
+      const o = ownerOf[rd + ':' + t.rid], mine = o === L.me, p = (L.slotDist?.[t.rid] || [])[slot] || 0;
+      const overall = (rd - 1) * n + slot, pl = byAdp[Math.round(((overall - 1) * 12) / n)];
+      return h('td', { style: { padding: '6px', verticalAlign: 'top', minWidth: '92px', border: '1px solid var(--line, #2a2f3a)',
+          background: mine ? 'rgba(34,197,94,.22)' : 'transparent', outline: mine ? '2px solid #22c55e' : 'none', outlineOffset: '-2px' } },
+        h('div', { class: 'muted', style: { fontSize: '10px' } }, `${rd}.${String(slot).padStart(2, '0')}${rd === 1 ? ` · ${Math.round(p * 100)}%` : ''}`),
+        h('div', { style: { fontWeight: mine ? 800 : 500, fontSize: '12px' } }, mine ? 'YOU' : (o?.owner || '?')),
+        o !== t ? h('div', { class: 'muted', style: { fontSize: '10px' } }, `via ${t.owner}`) : '',
+        pl ? h('div', { style: { fontSize: '10px', marginTop: '3px', opacity: .8 } }, `${pl.pos} ${pl.name}`) : '');
+    };
+    box.replaceChildren(
+      h('h2', {}, `${y} draft boards`),
+      h('div', { class: 'row', style: { gap: '10px', alignItems: 'center', flexWrap: 'wrap' } },
+        h('select', { onchange: e => { boardLeague = e.target.value; draw(); } }, ls.map(x => h('option', { value: x.id, selected: x.id === L.id }, x.nick))),
+        h('span', { class: 'small muted' }, `${mineN} of your picks highlighted. Order projected from the simulator (max PF for non-playoff teams); the % is the chance that team lands that slot.${A ? ` Player under each pick: ${A.mock ? 'expert mock' : 'real draft'} consensus at that spot.` : ''}`)),
+      h('div', { style: { overflowX: 'auto', marginTop: '8px' } }, h('table', { style: { borderCollapse: 'collapse' } },
+        h('tbody', {}, Array.from({ length: rounds }, (_, r) => h('tr', {}, order.map((t, i) => cell(r + 1, i + 1, t))))))));
+  };
+  draw();
+  return box;
 }
 
 // ---------- your picks ----------
