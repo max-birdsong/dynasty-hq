@@ -9,7 +9,36 @@ import { posB, table, empty } from '../components.js';
 const ORD = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', 5: '5th' };
 const slotLabel = (rd, s) => `${rd}.${String(s).padStart(2, '0')}`;
 let DATA = null;
-async function load() { if (!DATA) DATA = await fetch('data/drafts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null); return DATA; }
+async function load() {
+  if (DATA) return DATA;
+  const get = f => fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [D, Mk] = await Promise.all([get('data/drafts.json'), get('data/mocks.json')]);
+  DATA = D || (Mk ? { adp: {}, owners: {} } : null);
+  if (DATA && Mk?.sources?.length) { DATA.adp[Mk.season + 'm'] = { sf: mockBoard(Mk) }; DATA.mockSources = Mk.sources; }
+  return DATA;
+}
+
+// Expert mocks and big boards as if each were a draft: a player ranked r is still there at every pick up to r.
+// A player missing from a list was still there through the end of that list; past its end the list says nothing.
+function mockBoard(Mk) {
+  const key = n => n.toLowerCase().replace(/[.'’]/g, '').replace(/\b(jr|iii|ii)\b/g, '').replace(/\s+/g, ' ').trim();
+  const P = new Map();
+  Mk.sources.forEach((src, si) => src.list.forEach(([name, pos, school], i) => {
+    const k = key(name); if (!P.has(k)) P.set(k, { name, pos, team: school, ranks: {} }); P.get(k).ranks[si] = i + 1;
+  }));
+  const players = [];
+  for (const p of P.values()) {
+    const listed = Object.keys(p.ranks).length; if (listed < 2) continue;
+    const rs = Mk.sources.map((src, si) => p.ranks[si] ?? (src.list.length >= 24 ? src.list.length + 1 : null)).filter(x => x != null);
+    const avail = Array.from({ length: 60 }, (_, j) => { const k = j + 1; let a = 0, n = 0;
+      Mk.sources.forEach((src, si) => { const r = p.ranks[si]; if (r != null) { n++; if (r >= k) a++; } else if (k <= src.list.length) { n++; a++; } });
+      return n ? Math.round(a / n * 100) : null; });
+    players.push({ name: p.name, pos: p.pos, team: p.team, n: listed, adp: rs.reduce((a, x) => a + x, 0) / rs.length, avail,
+      ranks: Mk.sources.map((src, si) => `${src.name}: ${p.ranks[si] ?? '–'}`).join('\n') });
+  }
+  players.sort((a, b) => a.adp - b.adp);
+  return { drafts: Mk.sources.length, mock: true, players };
+}
 
 export default async function draftView() {
   const root = h('div');
@@ -66,34 +95,36 @@ function picksPanel(picks, y) {
 function board(D, picks, y) {
   const seasons = Object.keys(D.adp || {}).sort().reverse();
   if (!seasons.length) return h('div', { class: 'panel' }, h('h2', {}, 'Class board'), empty('No rookie drafts in the scan yet.'));
-  let season = seasons.includes(y) ? y : seasons[0];
+  let season = seasons.includes(y) ? y : seasons.includes(y + 'm') ? y + 'm' : seasons[0];
   const fmtKey = 'sf'; let upto = 24, filter = '';
   const body = h('div');
   const draw = () => {
     const A = D.adp[season]?.[fmtKey];
     if (!A) { body.replaceChildren(empty(`No Superflex drafts for ${season} in the scan.`)); return; }
     // columns where you pick (projected), in this format, for the upcoming class
-    const mine = new Set(season === y ? picks.filter(p => p.slot).map(p => (p.rd - 1) * 12 + Math.round(p.slot * 12 / p.n)) : []);
+    const mine = new Set(season === y || season === y + 'm' ? picks.filter(p => p.slot).map(p => (p.rd - 1) * 12 + Math.round(p.slot * 12 / p.n)) : []);
     const cols = Array.from({ length: upto }, (_, i) => i + 1);
     const rows = A.players.filter(p => !filter || p.pos === filter).filter(p => p.adp <= upto + 6);
-    const cell = v => { const a = v / 100; return h('td', { title: `${v}% still available`, style: { background: `rgba(59,130,246,${(a * 0.85).toFixed(2)})`, color: a > 0.55 ? '#fff' : 'inherit', textAlign: 'center', fontSize: '11px', padding: '2px 3px' } }, v >= 99 ? '100%' : v < 1 ? '0%' : v + '%'); };
+    const cell = v => { if (v == null) return h('td', { class: 'muted', style: { textAlign: 'center', fontSize: '11px' } }, '?'); const a = v / 100; return h('td', { title: `${v}% still available`, style: { background: `rgba(59,130,246,${(a * 0.85).toFixed(2)})`, color: a > 0.55 ? '#fff' : 'inherit', textAlign: 'center', fontSize: '11px', padding: '2px 3px' } }, v >= 99 ? '100%' : v < 1 ? '0%' : v + '%'); };
     body.replaceChildren(
-      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, `${A.drafts} Superflex rookie drafts in ${season} from leagues your draftmates are in. Each cell: % of drafts where the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
+      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, A.mock
+        ? `Consensus of ${A.drafts} expert Superflex mocks and big boards (${(D.mockSources || []).map(x => `${x.name}, ${x.date}`).join('; ')}). Each cell: % of them where the player is still on the board at that pick; ? means no list goes that deep. Players on at least two lists. Hover a name for each source's rank. Pre-NFL Draft, so expect big moves in April.${mine.size ? ' Bold columns are your projected picks.' : ''}`
+        : `${A.drafts} Superflex rookie drafts in ${season} from leagues your draftmates are in. Each cell: % of drafts where the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
       h('div', { style: { overflowX: 'auto' } }, h('table', { class: 'small', style: { borderCollapse: 'collapse' } },
         h('thead', {}, h('tr', {}, h('th', { style: { textAlign: 'left' } }, 'ADP'), h('th', { style: { textAlign: 'left' } }, 'Player'),           cols.map(c => h('th', { style: { fontSize: '10px', padding: '2px', fontWeight: mine.has(c) ? 800 : 400, color: mine.has(c) ? 'var(--accent)' : 'var(--muted)' } }, slotLabel(Math.ceil(c / 12), ((c - 1) % 12) + 1))))),
         h('tbody', {}, rows.map(p => h('tr', {},
           h('td', {}, slotLabel(Math.ceil(p.adp / 12), Math.max(1, Math.round(((p.adp - 1) % 12) + 1)))),
-          h('td', { style: { whiteSpace: 'nowrap', paddingRight: '8px' } }, posB(p.pos), ' ', p.name, h('span', { class: 'muted' }, ` ${p.team}`)),
+          h('td', { title: p.ranks || '', style: { whiteSpace: 'nowrap', paddingRight: '8px' } }, posB(p.pos), ' ', p.name, h('span', { class: 'muted' }, ` ${p.team}`)),
           cols.map(c => { const td = cell(p.avail[c - 1] ?? 0); if (mine.has(c)) td.style.outline = '1px solid var(--accent)'; return td; })))))));
   };
   const sel = (opts, cur, on) => h('select', { onchange: e => { on(e.target.value); draw(); } }, opts.map(([v, l]) => h('option', { value: v, selected: v === cur }, l)));
   draw();
   return h('div', { class: 'panel' }, h('h2', {}, 'Class board: ADP and availability by pick'),
     h('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap' } },
-      sel(seasons.map(s => [s, `${s} class${s === y ? '' : s < y ? ' (past)' : ''}`]), season, v => season = v),
+      sel(seasons.map(s => [s, s.endsWith('m') ? `${s.slice(0, -1)} class: expert mocks` : `${s} class${s === y ? '' : s < y ? ' (past)' : ''}`]), season, v => season = v),
       sel([['', 'All positions'], ['QB', 'QB'], ['RB', 'RB'], ['WR', 'WR'], ['TE', 'TE']], filter, v => filter = v),
       sel([[12, 'Round 1'], [24, 'Rounds 1-2'], [36, 'Rounds 1-3']].map(([v, l]) => [String(v), l]), String(upto), v => upto = +v)),
-    season !== y ? h('div', { class: 'small', style: { marginTop: '6px' } }, `The ${y} class has no drafts yet: this fills in from the first rookie drafts in the spring. Showing ${season} so you can see how your rooms drafted.`) : '',
+    !seasons.includes(y) ? h('div', { class: 'small', style: { marginTop: '6px' } }, `No real ${y} rookie drafts yet; they fill in from the spring. Until then: expert mocks for ${y}, and past classes to see how your rooms draft.`) : '',
     body);
 }
 

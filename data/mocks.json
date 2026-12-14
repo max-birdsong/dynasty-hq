@@ -1,0 +1,1177 @@
+{
+"season": "2027",
+"updated": "2026-12-14",
+"note": "Expert mocks and big boards (12-team Superflex), before the NFL Draft",
+"sources": [
+{
+"key": "kashuba",
+"name": "Mike Kashuba Superflex Big Board 7.0",
+"date": "2026-12",
+"kind": "board",
+"list": [
+[
+"Jeremiah Smith",
+"WR",
+"Ohio State"
+],
+[
+"Charlie Becker",
+"WR",
+"Indiana"
+],
+[
+"Drew Mestemaker",
+"QB",
+"Oklahoma State"
+],
+[
+"CJ Carr",
+"QB",
+"Notre Dame"
+],
+[
+"Jadan Baugh",
+"RB",
+"Florida"
+],
+[
+"Nick Marsh",
+"WR",
+"Indiana"
+],
+[
+"KJ Duff",
+"WR",
+"Rutgers"
+],
+[
+"Austin Simmons",
+"QB",
+"Missouri"
+],
+[
+"Darian Mensah",
+"QB",
+"Miami"
+],
+[
+"Jackson Harris",
+"WR",
+"LSU"
+],
+[
+"LaNorris Sellers",
+"QB",
+"South Carolina"
+],
+[
+"Reed Harris",
+"WR",
+"Arizona State"
+],
+[
+"Arch Manning",
+"QB",
+"Texas"
+],
+[
+"Wayshawn Parker",
+"RB",
+"Utah"
+],
+[
+"Trey'Dez Green",
+"TE",
+"LSU"
+],
+[
+"Ryan Wingo",
+"WR",
+"Texas"
+],
+[
+"Jamal Roberts",
+"RB",
+"Missouri"
+],
+[
+"Dante Moore",
+"QB",
+"Oregon"
+],
+[
+"Cam Coleman",
+"WR",
+"Texas"
+],
+[
+"Jamari Johnson",
+"TE",
+"Oregon"
+],
+[
+"Deuce Alexander",
+"WR",
+"Ole Miss"
+],
+[
+"Dylan Riley",
+"RB",
+"Boise State"
+],
+[
+"Kewan Lacy",
+"RB",
+"Ole Miss"
+],
+[
+"Luke Reynolds",
+"TE",
+"Virginia Tech"
+],
+[
+"Trinidad Chambliss",
+"QB",
+"Ole Miss"
+],
+[
+"Raleek Brown",
+"RB",
+"Texas"
+],
+[
+"Nate Frazier",
+"RB",
+"Georgia"
+],
+[
+"Justin Bowick",
+"WR",
+"Oklahoma State"
+],
+[
+"Bryant Wesco Jr.",
+"WR",
+"Clemson"
+],
+[
+"T.J. Moore",
+"WR",
+"Clemson"
+],
+[
+"Wyatt Young",
+"WR",
+"Oklahoma State"
+],
+[
+"DJ Vonnahme",
+"TE",
+"Iowa"
+],
+[
+"Mark Fletcher Jr.",
+"RB",
+"Miami"
+],
+[
+"Kari Ashley",
+"TE",
+"TCU"
+],
+[
+"Isaac Brown",
+"RB",
+"Louisville"
+],
+[
+"Mario Craver",
+"WR",
+"Texas A&M"
+],
+[
+"Anthony Evans",
+"WR",
+"Mississippi State"
+],
+[
+"Ryan Coleman-Williams",
+"WR",
+"Alabama"
+],
+[
+"Hollywood Smothers",
+"RB",
+"Texas"
+],
+[
+"Brendan Sorsby",
+"QB",
+"Texas Tech"
+],
+[
+"Jelani Thurman",
+"TE",
+"North Carolina"
+],
+[
+"LJ Martin",
+"RB",
+"BYU"
+],
+[
+"Jordan Faison",
+"WR",
+"Notre Dame"
+],
+[
+"Duce Robinson",
+"WR",
+"Florida State"
+],
+[
+"Connor Weigman",
+"QB",
+"Houston"
+],
+[
+"Amare Thomas",
+"WR",
+"Houston"
+],
+[
+"Jayden Maiava",
+"QB",
+"USC"
+],
+[
+"Cam Cook",
+"RB",
+"West Virginia"
+],
+[
+"Carlos Hernandez",
+"WR",
+"Wake Forest"
+],
+[
+"Junior Sherrill",
+"WR",
+"Vanderbilt"
+],
+[
+"Drake Lindsey",
+"QB",
+"Minnesota"
+],
+[
+"De'Sean Bishop",
+"RB",
+"Tennessee"
+],
+[
+"Que'Sean Brown",
+"WR",
+"Virginia Tech"
+],
+[
+"Antwan Raymond",
+"RB",
+"Rutgers"
+],
+[
+"Chase Sowell",
+"WR",
+"Penn State"
+],
+[
+"Colin Dixon",
+"WR",
+"Illinois"
+],
+[
+"Justice Haynes",
+"RB",
+"Georgia Tech"
+],
+[
+"Nyck Harbor",
+"WR",
+"South Carolina"
+],
+[
+"Julian Sayin",
+"QB",
+"Ohio State"
+],
+[
+"Patrick Overmyer",
+"TE",
+"Houston"
+],
+[
+"Willie Rodriguez",
+"TE",
+"Kentucky"
+],
+[
+"Cooper Barkate",
+"WR",
+"Miami"
+],
+[
+"Terrance Carter Jr.",
+"TE",
+"Texas Tech"
+],
+[
+"Byrum Brown",
+"QB",
+"Auburn"
+],
+[
+"Omarion Miller",
+"WR",
+"Arizona State"
+],
+[
+"Devin McCuin",
+"WR",
+"Ohio State"
+],
+[
+"Sam Leavitt",
+"QB",
+"LSU"
+]
+]
+},
+{
+"key": "nerds",
+"name": "Dynasty Nerds SF Mock 4.0",
+"date": "2026-11",
+"kind": "mock",
+"list": [
+[
+"Jeremiah Smith",
+"WR",
+"Ohio State"
+],
+[
+"Drew Mestemaker",
+"QB",
+"Oklahoma State"
+],
+[
+"Darian Mensah",
+"QB",
+"Miami"
+],
+[
+"Jadan Baugh",
+"RB",
+"Florida"
+],
+[
+"Charlie Becker",
+"WR",
+"Indiana"
+],
+[
+"CJ Carr",
+"QB",
+"Notre Dame"
+],
+[
+"Jamari Johnson",
+"TE",
+"Oregon"
+],
+[
+"Austin Simmons",
+"QB",
+"Missouri"
+],
+[
+"KJ Duff",
+"WR",
+"Rutgers"
+],
+[
+"Trey'Dez Green",
+"TE",
+"LSU"
+],
+[
+"Kewan Lacy",
+"RB",
+"Ole Miss"
+],
+[
+"Cam Coleman",
+"WR",
+"Texas"
+],
+[
+"Nick Marsh",
+"WR",
+"Indiana"
+],
+[
+"LaNorris Sellers",
+"QB",
+"South Carolina"
+],
+[
+"Arch Manning",
+"QB",
+"Texas"
+],
+[
+"Dante Moore",
+"QB",
+"Oregon"
+],
+[
+"Trinidad Chambliss",
+"QB",
+"Ole Miss"
+],
+[
+"Reed Harris",
+"WR",
+"Arizona State"
+],
+[
+"Nate Frazier",
+"RB",
+"Georgia"
+],
+[
+"Ahmad Hardy",
+"RB",
+"Missouri"
+],
+[
+"Ryan Coleman-Williams",
+"WR",
+"Alabama"
+],
+[
+"Jackson Harris",
+"WR",
+"LSU"
+],
+[
+"Justice Haynes",
+"RB",
+"Georgia Tech"
+],
+[
+"Wyatt Young",
+"WR",
+"Oklahoma State"
+],
+[
+"Dylan Riley",
+"RB",
+"Boise State"
+],
+[
+"Jamal Roberts",
+"RB",
+"Missouri"
+],
+[
+"Wayshawn Parker",
+"RB",
+"Utah"
+],
+[
+"Cam Cook",
+"RB",
+"West Virginia"
+],
+[
+"Ryan Wingo",
+"WR",
+"Texas"
+],
+[
+"Cayden Lee",
+"WR",
+"Missouri"
+],
+[
+"Luke Reynolds",
+"TE",
+"Virginia Tech"
+],
+[
+"LJ Martin",
+"RB",
+"BYU"
+],
+[
+"Mark Fletcher Jr.",
+"RB",
+"Miami"
+],
+[
+"Isaac Brown",
+"RB",
+"Louisville"
+],
+[
+"Raleek Brown",
+"RB",
+"Texas"
+],
+[
+"Bryant Wesco Jr.",
+"WR",
+"Clemson"
+],
+[
+"DJ Vonnahme",
+"TE",
+"Iowa"
+],
+[
+"Deuce Alexander",
+"WR",
+"Ole Miss"
+],
+[
+"Colin Dixon",
+"WR",
+"Illinois"
+],
+[
+"Jayden Maiava",
+"QB",
+"USC"
+],
+[
+"De'Sean Bishop",
+"RB",
+"Tennessee"
+],
+[
+"Nyck Harbor",
+"WR",
+"South Carolina"
+],
+[
+"Brendan Sorsby",
+"QB",
+"Texas Tech"
+],
+[
+"Carlos Hernandez",
+"WR",
+"Wake Forest"
+],
+[
+"Jahiem White",
+"RB",
+"North Texas"
+],
+[
+"Terrance Carter Jr.",
+"TE",
+"Texas Tech"
+],
+[
+"Fluff Bothwell",
+"RB",
+"Mississippi State"
+],
+[
+"Anthony Evans",
+"WR",
+"Mississippi State"
+]
+]
+},
+{
+"key": "dlf",
+"name": "DLF Superflex Mock",
+"date": "2026-11-13",
+"kind": "mock",
+"list": [
+[
+"Jeremiah Smith",
+"WR",
+"Ohio State"
+],
+[
+"Drew Mestemaker",
+"QB",
+"Oklahoma State"
+],
+[
+"Charlie Becker",
+"WR",
+"Indiana"
+],
+[
+"Jadan Baugh",
+"RB",
+"Florida"
+],
+[
+"Darian Mensah",
+"QB",
+"Miami"
+],
+[
+"Nick Marsh",
+"WR",
+"Indiana"
+],
+[
+"Cam Coleman",
+"WR",
+"Texas"
+],
+[
+"Trinidad Chambliss",
+"QB",
+"Ole Miss"
+],
+[
+"KJ Duff",
+"WR",
+"Rutgers"
+],
+[
+"Kewan Lacy",
+"RB",
+"Ole Miss"
+],
+[
+"Arch Manning",
+"QB",
+"Texas"
+],
+[
+"CJ Carr",
+"QB",
+"Notre Dame"
+]
+]
+},
+{
+"key": "sharks",
+"name": "DraftSharks SF Rookie Rankings",
+"date": "2026-11-04",
+"kind": "board",
+"list": [
+[
+"Jeremiah Smith",
+"WR",
+"Ohio State"
+],
+[
+"Charlie Becker",
+"WR",
+"Indiana"
+],
+[
+"Drew Mestemaker",
+"QB",
+"Oklahoma State"
+],
+[
+"Jadan Baugh",
+"RB",
+"Florida"
+],
+[
+"Darian Mensah",
+"QB",
+"Miami"
+],
+[
+"Cam Coleman",
+"WR",
+"Texas"
+],
+[
+"KJ Duff",
+"WR",
+"Rutgers"
+],
+[
+"Nick Marsh",
+"WR",
+"Indiana"
+],
+[
+"Kewan Lacy",
+"RB",
+"Ole Miss"
+],
+[
+"Dante Moore",
+"QB",
+"Oregon"
+],
+[
+"Trinidad Chambliss",
+"QB",
+"Ole Miss"
+],
+[
+"Jamari Johnson",
+"TE",
+"Oregon"
+],
+[
+"Trey'Dez Green",
+"TE",
+"LSU"
+],
+[
+"Reed Harris",
+"WR",
+"Arizona State"
+],
+[
+"Jackson Harris",
+"WR",
+"LSU"
+],
+[
+"Deuce Alexander",
+"WR",
+"Ole Miss"
+],
+[
+"Duce Robinson",
+"WR",
+"Florida State"
+],
+[
+"Ahmad Hardy",
+"RB",
+"Missouri"
+],
+[
+"Mark Fletcher Jr.",
+"RB",
+"Miami"
+],
+[
+"CJ Carr",
+"QB",
+"Notre Dame"
+],
+[
+"Jamal Roberts",
+"RB",
+"Missouri"
+],
+[
+"Ryan Coleman-Williams",
+"WR",
+"Alabama"
+],
+[
+"Ryan Wingo",
+"WR",
+"Texas"
+],
+[
+"Dylan Riley",
+"RB",
+"Boise State"
+],
+[
+"Austin Simmons",
+"QB",
+"Missouri"
+],
+[
+"Isaac Brown",
+"RB",
+"Louisville"
+],
+[
+"Isaiah Sategna III",
+"WR",
+"Oklahoma"
+],
+[
+"DJ Vonnahme",
+"TE",
+"Iowa"
+],
+[
+"Arch Manning",
+"QB",
+"Texas"
+],
+[
+"LaNorris Sellers",
+"QB",
+"South Carolina"
+],
+[
+"Bryant Wesco Jr.",
+"WR",
+"Clemson"
+],
+[
+"Antwan Raymond",
+"RB",
+"Rutgers"
+],
+[
+"LJ Martin",
+"RB",
+"BYU"
+],
+[
+"Wyatt Young",
+"WR",
+"Oklahoma State"
+],
+[
+"Mario Craver",
+"WR",
+"Texas A&M"
+],
+[
+"Luke Reynolds",
+"TE",
+"Virginia Tech"
+],
+[
+"Cameron Dickey",
+"RB",
+"Texas Tech"
+],
+[
+"Jayden Maiava",
+"QB",
+"USC"
+],
+[
+"Omarion Miller",
+"WR",
+"Arizona State"
+],
+[
+"Raleek Brown",
+"RB",
+"Texas"
+],
+[
+"Terrance Carter Jr.",
+"TE",
+"Texas Tech"
+],
+[
+"Nate Frazier",
+"RB",
+"Georgia"
+],
+[
+"Connor Weigman",
+"QB",
+"Houston"
+],
+[
+"T.J. Moore",
+"WR",
+"Clemson"
+],
+[
+"Amare Thomas",
+"WR",
+"Houston"
+],
+[
+"Cam Cook",
+"RB",
+"West Virginia"
+],
+[
+"Wayne Knight",
+"RB",
+"UCLA"
+],
+[
+"Waymond Jordan",
+"RB",
+"USC"
+],
+[
+"Brendan Sorsby",
+"QB",
+"Texas Tech"
+],
+[
+"De'Sean Bishop",
+"RB",
+"Tennessee"
+],
+[
+"Junior Sherrill",
+"WR",
+"Vanderbilt"
+],
+[
+"Julian Sayin",
+"QB",
+"Ohio State"
+],
+[
+"Nyck Harbor",
+"WR",
+"South Carolina"
+],
+[
+"Rocky Beers",
+"TE",
+"Oklahoma"
+],
+[
+"Hollywood Smothers",
+"RB",
+"Texas"
+],
+[
+"Mike Matthews",
+"WR",
+"Tennessee"
+],
+[
+"Chris Marshall",
+"WR",
+"Arkansas"
+],
+[
+"Justice Haynes",
+"RB",
+"Georgia Tech"
+],
+[
+"Beau Sparks",
+"WR",
+"Texas State"
+],
+[
+"Justin Bowick",
+"WR",
+"Oklahoma State"
+],
+[
+"Fluff Bothwell",
+"RB",
+"Mississippi State"
+],
+[
+"Benjamin Brahmer",
+"TE",
+"Penn State"
+],
+[
+"Cooper Barkate",
+"WR",
+"Miami"
+],
+[
+"CJ Bailey",
+"QB",
+"NC State"
+],
+[
+"CJ Baxter",
+"RB",
+"Kentucky"
+],
+[
+"Kamari Moulton",
+"RB",
+"Iowa"
+],
+[
+"Sam Leavitt",
+"QB",
+"LSU"
+],
+[
+"Easton Messer",
+"WR",
+"FIU"
+],
+[
+"Giovanni Lopez",
+"QB",
+"Wake Forest"
+],
+[
+"Micahi Danzy",
+"WR",
+"Florida State"
+],
+[
+"Jahiem White",
+"RB",
+"North Texas"
+],
+[
+"Braylon Staley",
+"WR",
+"Tennessee"
+],
+[
+"Dorian Thomas",
+"TE",
+"Cal"
+],
+[
+"Keyjuan Brown",
+"RB",
+"Louisville"
+],
+[
+"Kenny Johnson",
+"WR",
+"Texas Tech"
+]
+]
+},
+{
+"key": "rotoballer",
+"name": "RotoBaller SF Mock",
+"date": "2026-10-29",
+"kind": "mock",
+"list": [
+[
+"Jeremiah Smith",
+"WR",
+"Ohio State"
+],
+[
+"Jadan Baugh",
+"RB",
+"Florida"
+],
+[
+"Darian Mensah",
+"QB",
+"Miami"
+],
+[
+"KJ Duff",
+"WR",
+"Rutgers"
+],
+[
+"Ahmad Hardy",
+"RB",
+"Missouri"
+],
+[
+"Charlie Becker",
+"WR",
+"Indiana"
+],
+[
+"Trinidad Chambliss",
+"QB",
+"Ole Miss"
+],
+[
+"Reed Harris",
+"WR",
+"Arizona State"
+],
+[
+"Trey'Dez Green",
+"TE",
+"LSU"
+],
+[
+"Drew Mestemaker",
+"QB",
+"Oklahoma State"
+],
+[
+"Mark Fletcher Jr.",
+"RB",
+"Miami"
+],
+[
+"Cam Coleman",
+"WR",
+"Texas"
+],
+[
+"Nick Marsh",
+"WR",
+"Indiana"
+],
+[
+"Jayden Maiava",
+"QB",
+"USC"
+],
+[
+"Kewan Lacy",
+"RB",
+"Ole Miss"
+],
+[
+"Bryant Wesco Jr.",
+"WR",
+"Clemson"
+],
+[
+"Raleek Brown",
+"RB",
+"Texas"
+],
+[
+"Colin Dixon",
+"WR",
+"Illinois"
+],
+[
+"Ryan Coleman-Williams",
+"WR",
+"Alabama"
+],
+[
+"Ryan Wingo",
+"WR",
+"Texas"
+],
+[
+"Nate Frazier",
+"RB",
+"Georgia"
+],
+[
+"Jelani Thurman",
+"TE",
+"North Carolina"
+],
+[
+"Deuce Alexander",
+"WR",
+"Ole Miss"
+],
+[
+"Brendan Sorsby",
+"QB",
+"Texas Tech"
+]
+]
+}
+]
+}
