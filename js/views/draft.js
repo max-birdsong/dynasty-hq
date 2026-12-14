@@ -1,0 +1,129 @@
+// Rookie draft prep: your picks across every league (projected slots from the simulator, max PF draft order), the
+// class with its ADP and the chance each player is still on the board at each pick (from real rookie drafts your
+// league mates are in), and how each of your draftmates drafts. Data: data/drafts.json from the weekly draft scan.
+// Loaded only when opened.
+import { M, asset } from '../model.js';
+import { h, fmt } from '../util.js';
+import { posB, table, empty } from '../components.js';
+
+const ORD = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', 5: '5th' };
+const slotLabel = (rd, s) => `${rd}.${String(s).padStart(2, '0')}`;
+let DATA = null;
+async function load() { if (!DATA) DATA = await fetch('data/drafts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null); return DATA; }
+
+export default async function draftView() {
+  const root = h('div');
+  const y = String(+M.season + 1);
+  const picks = myPicks(y);
+  root.append(summary(picks, y), picksPanel(picks, y));
+  const boardBox = h('div', {}, h('div', { class: 'panel muted small' }, 'Loading the rookie draft scan…')), mates = h('div');
+  root.append(boardBox, mates);
+  load().then(D => {
+    if (!D) { boardBox.replaceChildren(h('div', { class: 'panel' }, h('h2', {}, 'Class board'), empty('The rookie draft scan has not run yet (it runs weekly on Tuesdays, or start it from GitHub Actions: "Rookie draft scan").'))); return; }
+    boardBox.replaceChildren(board(D, picks, y));
+    mates.replaceChildren(matesPanel(D));
+  });
+  return root;
+}
+
+// ---------- your picks ----------
+function myPicks(y) {
+  const out = [];
+  for (const L of M.leagues) for (const k of L.me.picks || []) {
+    const [, py, rd, orig] = k.split(':'); if (py !== y) continue;
+    const dist = L.slotDist?.[orig] || [], n = L.numTeams || L.teams.length;
+    let best = 0, bs = null; dist.forEach((p, s) => { if (s && p > best) { best = p; bs = s; } });
+    const lo = dist.findIndex((p, s) => s && p > 0.05), hi = dist.length - 1 - [...dist].reverse().findIndex(p => p > 0.05);
+    const a = asset(L, k), ot = L.byRid?.[orig];
+    out.push({ L, key: k, rd: +rd, orig: ot?.owner || orig, own: ot === L.me, slot: bs, p: best, lo: lo > 0 ? lo : bs, hi: hi > 0 && hi < dist.length ? hi : bs, n, tat: a.tat || 0, fc: a.fc || 0, sf: (L.fmt?.numQbs || 1) > 1 });
+  }
+  return out.sort((a, b) => a.rd - b.rd || (a.slot || 99) - (b.slot || 99));
+}
+
+function summary(picks, y) {
+  const nL = M.leagues.length, by = r => picks.filter(p => p.rd === r).length;
+  const rounds = [1, 2, 3, 4].filter(r => by(r) || r <= 3);
+  return h('div', { class: 'panel' }, h('h2', {}, `${y} rookie drafts`),
+    h('div', { class: 'row', style: { gap: '28px', flexWrap: 'wrap' } }, rounds.map(r => h('div', {},
+      h('div', { class: 'muted small' }, `${ORD[r]}s`), h('div', { style: { fontSize: '26px', fontWeight: 700 } }, by(r)),
+      h('div', { class: 'muted small' }, `${(by(r) / nL).toFixed(2)}× a normal share`)))),
+    h('p', { class: 'small muted', style: { marginTop: '8px' } }, `Sanderson's target exposures ("1X" = one share per 12 drafts) assume one pick per round per league. Multiply them by the numbers above: with ${(by(1) / nL).toFixed(2)}× the usual 1sts you can take that many times more first-round shares. Draft order is projected with max PF for the non-playoff teams.`));
+}
+
+function picksPanel(picks, y) {
+  if (!picks.length) return h('div', { class: 'panel' }, h('h2', {}, 'Your picks'), empty(`No ${y} picks.`));
+  return h('div', { class: 'panel' }, h('h2', {}, 'Your picks'),
+    table([
+      { key: 'league', label: 'League', n: false },
+      { key: 'pick', label: 'Pick', n: false },
+      { key: 'slot', label: 'Projected', n: false, fmt: (v, r) => r.slot ? h('span', {}, h('b', {}, slotLabel(r.rd, r.slot)), h('span', { class: 'muted' }, ` ${Math.round(r.p * 100)}%${r.lo !== r.hi ? ` · range ${slotLabel(r.rd, r.lo)}–${slotLabel(r.rd, r.hi)}` : ' · locked'}`)) : '–' },
+      { key: 'tat', label: 'Sanderson', n: true, fmt: v => fmt(v) },
+      { key: 'fc', label: 'FC', n: true, fmt: v => fmt(v) },
+      { key: 'fmt', label: 'Format', n: false },
+    ], picks.map(p => ({ ...p, league: p.L.nick, pick: `${ORD[p.rd]}${p.own ? '' : ` (${p.orig})`}`, fmt: p.sf ? 'SF' : '1QB' })), { sortKey: null }));
+}
+
+// ---------- class board: ADP and availability by pick ----------
+function board(D, picks, y) {
+  const seasons = Object.keys(D.adp || {}).sort().reverse();
+  if (!seasons.length) return h('div', { class: 'panel' }, h('h2', {}, 'Class board'), empty('No rookie drafts in the scan yet.'));
+  let season = seasons.includes(y) ? y : seasons[0];
+  const sfMine = picks.filter(p => p.sf).length >= picks.filter(p => !p.sf).length;
+  let fmtKey = sfMine ? 'sf' : '1qb', upto = 24, filter = '';
+  const body = h('div');
+  const draw = () => {
+    const A = D.adp[season]?.[fmtKey];
+    if (!A) { body.replaceChildren(empty(`No ${fmtKey.toUpperCase()} drafts for ${season} in the scan.`)); return; }
+    // columns where you pick (projected), in this format, for the upcoming class
+    const mine = new Set(season === y ? picks.filter(p => p.sf === (fmtKey === 'sf') && p.slot).map(p => (p.rd - 1) * 12 + Math.round(p.slot * 12 / p.n)) : []);
+    const cols = Array.from({ length: upto }, (_, i) => i + 1);
+    const rows = A.players.filter(p => !filter || p.pos === filter).filter(p => p.adp <= upto + 6);
+    const cell = v => { const a = v / 100; return h('td', { title: `${v}% still available`, style: { background: `rgba(59,130,246,${(a * 0.85).toFixed(2)})`, color: a > 0.55 ? '#fff' : 'inherit', textAlign: 'center', fontSize: '11px', padding: '2px 3px' } }, v >= 99 ? '' : v <= 1 ? '·' : v); };
+    body.replaceChildren(
+      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, `${A.drafts} ${fmtKey.toUpperCase()} rookie drafts in ${season} from leagues your draftmates are in. Each cell: how often the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
+      h('div', { style: { overflowX: 'auto' } }, h('table', { class: 'small', style: { borderCollapse: 'collapse' } },
+        h('thead', {}, h('tr', {}, h('th', { style: { textAlign: 'left' } }, 'ADP'), h('th', { style: { textAlign: 'left' } }, 'Player'), h('th', {}, 'n'),
+          cols.map(c => h('th', { style: { fontSize: '10px', padding: '2px', fontWeight: mine.has(c) ? 800 : 400, color: mine.has(c) ? 'var(--accent)' : 'var(--muted)' } }, slotLabel(Math.ceil(c / 12), ((c - 1) % 12) + 1))))),
+        h('tbody', {}, rows.map(p => h('tr', {},
+          h('td', {}, slotLabel(Math.ceil(p.adp / 12), Math.max(1, Math.round(((p.adp - 1) % 12) + 1)))),
+          h('td', { style: { whiteSpace: 'nowrap', paddingRight: '8px' } }, posB(p.pos), ' ', p.name, h('span', { class: 'muted' }, ` ${p.team}`)),
+          h('td', { class: 'muted', style: { textAlign: 'right', paddingRight: '6px' } }, p.n),
+          cols.map(c => { const td = cell(p.avail[c - 1] ?? 0); if (mine.has(c)) td.style.outline = '1px solid var(--accent)'; return td; })))))));
+  };
+  const sel = (opts, cur, on) => h('select', { onchange: e => { on(e.target.value); draw(); } }, opts.map(([v, l]) => h('option', { value: v, selected: v === cur }, l)));
+  draw();
+  return h('div', { class: 'panel' }, h('h2', {}, 'Class board: ADP and availability by pick'),
+    h('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap' } },
+      sel(seasons.map(s => [s, `${s} class${s === y ? '' : s < y ? ' (past)' : ''}`]), season, v => season = v),
+      sel([['sf', 'Superflex'], ['1qb', '1QB']], fmtKey, v => fmtKey = v),
+      sel([['', 'All positions'], ['QB', 'QB'], ['RB', 'RB'], ['WR', 'WR'], ['TE', 'TE']], filter, v => filter = v),
+      sel([[12, 'Round 1'], [24, 'Rounds 1-2'], [36, 'Rounds 1-3']].map(([v, l]) => [String(v), l]), String(upto), v => upto = +v)),
+    season !== y ? h('div', { class: 'small', style: { marginTop: '6px' } }, `The ${y} class has no drafts yet: this fills in from the first rookie drafts in the spring. Showing ${season} so you can see how your rooms drafted.`) : '',
+    body);
+}
+
+// ---------- draftmates ----------
+function matesPanel(D) {
+  const O = D.owners || {};
+  const leagues = M.leagues.filter(L => L.teams.some(t => O[t.ownerId]));
+  if (!leagues.length) return '';
+  let L = leagues[0];
+  const body = h('div');
+  const style = p => p.mad == null ? '–' : p.mad <= 4 ? 'Follows ADP' : p.mad <= 7 ? 'Mostly ADP' : 'Goes his own way';
+  const pref = p => Object.entries(p.posPref || {}).filter(([, v]) => Math.abs(v) >= 0.25).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+    .map(([ps, v]) => h('span', { class: v > 0 ? 'pos' : 'neg', style: { marginRight: '6px' } }, `${ps} ${v > 0 ? '+' : ''}${Math.round(v * 100)}%`));
+  const draw = () => body.replaceChildren(table([
+    { key: 'owner', label: 'Owner', n: false, fmt: (v, r) => h('a', { href: `#/owner/${r.oid}` }, v) },
+    { key: 'drafts', label: 'Rookie drafts seen', n: true },
+    { key: 'mad', label: 'Avg distance from ADP', n: true, fmt: v => v == null ? '–' : `${v} picks` },
+    { key: 'style', label: 'Style', n: false },
+    { key: 'reach', label: 'Reaches', n: true, fmt: v => v == null ? '–' : Math.round(v * 100) + '%' },
+    { key: 'pref', label: 'Takes more / fewer than the room', n: false, fmt: (v, r) => h('span', {}, ...pref(r.p)) },
+    { key: 'big', label: 'Biggest reaches', n: false, fmt: (v, r) => h('span', { class: 'small' }, (r.p.reaches || []).slice(0, 3).map(x => `${x.name} ${x.y} (${slotLabel(Math.ceil(x.at / 12), ((x.at - 1) % 12) + 1)}, ADP ${x.adp.toFixed(0)})`).join(' · ')) },
+  ], L.teams.filter(t => t !== L.me && O[t.ownerId]).map(t => { const p = O[t.ownerId]; return { owner: t.owner, oid: t.ownerId, drafts: p.drafts, mad: p.mad, style: style(p), reach: p.reach, p }; }), { sortKey: 'mad' }));
+  draw();
+  return h('div', { class: 'panel' }, h('h2', {}, 'Your draftmates'),
+    h('div', { class: 'small muted', style: { marginBottom: '6px' } }, 'From every rookie draft in each owner\'s dynasty leagues (last three seasons). Distance from ADP is in picks on a 12-team scale; a reach is a pick 6+ spots ahead of ADP. Position lean compares his picks with what the room takes in the same rounds.'),
+    h('select', { onchange: e => { L = leagues.find(x => x.id === e.target.value); draw(); } }, leagues.map(x => h('option', { value: x.id }, x.nick))),
+    body);
+}
