@@ -49,6 +49,8 @@ for (const y of seasons) {
 console.log(`${leagues.size} league-seasons`);
 
 // rookie drafts and their picks
+const IDP = new Set(['DL', 'LB', 'DB', 'IDP_FLEX', 'DE', 'DT', 'CB', 'S', 'ILB', 'OLB']);
+const OFF = new Set(['QB', 'RB', 'WR', 'TE', 'K']);
 const drafts = [];
 await pool([...leagues.values()], 8, async ({ l, y }) => {
   const ds = await get(`${SL}/league/${l.league_id}/drafts`) || [];
@@ -56,9 +58,14 @@ await pool([...leagues.values()], 8, async ({ l, y }) => {
     if (d.status !== 'complete' || +d.season !== y || (d.settings?.rounds || 99) > 6) continue;
     const picks = await get(`${SL}/draft/${d.draft_id}/picks`) || [];
     if (picks.length < 6) continue;
-    const expRookie = Math.max(0, cur - y); // a rookie of this year's class has 0 years now; one from two years ago has 2
-    const share = picks.filter(p => yearsExp(p.player_id) === expRookie || players[p.player_id] == null).length / picks.length;
-    if (share < 0.7) continue; // not a rookie draft (a startup or a supplemental draft)
+    // rookie drafts only: every pick must be a rookie at the time (the pick's own years_exp, else the player's
+    // current experience), so drafts that mix in veterans (a Malik Willis) or are startups/supplementals are left out
+    const expRookie = Math.max(0, cur - y);
+    const rookie = p => p.metadata?.years_exp != null && p.metadata.years_exp !== '' ? +p.metadata.years_exp === 0 : yearsExp(p.player_id) === expRookie;
+    if (!picks.every(rookie)) continue;
+    // no IDP: leagues with defensive slots, or drafts with a defensive player taken
+    if ((l.roster_positions || []).some(s => IDP.has(s))) continue;
+    if (picks.some(p => !OFF.has(p.metadata?.position || players[p.player_id]?.position))) continue;
     const sf = (l.roster_positions || []).includes('SUPER_FLEX') || (l.roster_positions || []).filter(s => s === 'QB').length > 1;
     const n = d.settings?.teams || l.total_rosters || 12;
     drafts.push({ y, sf, n, rounds: d.settings?.rounds || 4, lid: l.league_id, picks: picks.map(p => ({ id: p.player_id, no: p.pick_no, rd: p.round, by: p.picked_by, pos: p.metadata?.position || players[p.player_id]?.position })) });

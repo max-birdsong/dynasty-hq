@@ -76,16 +76,14 @@ function board(D, picks, y) {
     const mine = new Set(season === y ? picks.filter(p => p.slot).map(p => (p.rd - 1) * 12 + Math.round(p.slot * 12 / p.n)) : []);
     const cols = Array.from({ length: upto }, (_, i) => i + 1);
     const rows = A.players.filter(p => !filter || p.pos === filter).filter(p => p.adp <= upto + 6);
-    const cell = v => { const a = v / 100; return h('td', { title: `${v}% still available`, style: { background: `rgba(59,130,246,${(a * 0.85).toFixed(2)})`, color: a > 0.55 ? '#fff' : 'inherit', textAlign: 'center', fontSize: '11px', padding: '2px 3px' } }, v >= 99 ? '' : v <= 1 ? '·' : v); };
+    const cell = v => { const a = v / 100; return h('td', { title: `${v}% still available`, style: { background: `rgba(59,130,246,${(a * 0.85).toFixed(2)})`, color: a > 0.55 ? '#fff' : 'inherit', textAlign: 'center', fontSize: '11px', padding: '2px 3px' } }, v >= 99 ? '100%' : v < 1 ? '0%' : v + '%'); };
     body.replaceChildren(
-      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, `${A.drafts} Superflex rookie drafts in ${season} from leagues your draftmates are in. Each cell: how often the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
+      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, `${A.drafts} Superflex rookie drafts in ${season} from leagues your draftmates are in. Each cell: % of drafts where the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
       h('div', { style: { overflowX: 'auto' } }, h('table', { class: 'small', style: { borderCollapse: 'collapse' } },
-        h('thead', {}, h('tr', {}, h('th', { style: { textAlign: 'left' } }, 'ADP'), h('th', { style: { textAlign: 'left' } }, 'Player'), h('th', {}, 'n'),
-          cols.map(c => h('th', { style: { fontSize: '10px', padding: '2px', fontWeight: mine.has(c) ? 800 : 400, color: mine.has(c) ? 'var(--accent)' : 'var(--muted)' } }, slotLabel(Math.ceil(c / 12), ((c - 1) % 12) + 1))))),
+        h('thead', {}, h('tr', {}, h('th', { style: { textAlign: 'left' } }, 'ADP'), h('th', { style: { textAlign: 'left' } }, 'Player'),           cols.map(c => h('th', { style: { fontSize: '10px', padding: '2px', fontWeight: mine.has(c) ? 800 : 400, color: mine.has(c) ? 'var(--accent)' : 'var(--muted)' } }, slotLabel(Math.ceil(c / 12), ((c - 1) % 12) + 1))))),
         h('tbody', {}, rows.map(p => h('tr', {},
           h('td', {}, slotLabel(Math.ceil(p.adp / 12), Math.max(1, Math.round(((p.adp - 1) % 12) + 1)))),
           h('td', { style: { whiteSpace: 'nowrap', paddingRight: '8px' } }, posB(p.pos), ' ', p.name, h('span', { class: 'muted' }, ` ${p.team}`)),
-          h('td', { class: 'muted', style: { textAlign: 'right', paddingRight: '6px' } }, p.n),
           cols.map(c => { const td = cell(p.avail[c - 1] ?? 0); if (mine.has(c)) td.style.outline = '1px solid var(--accent)'; return td; })))))));
   };
   const sel = (opts, cur, on) => h('select', { onchange: e => { on(e.target.value); draw(); } }, opts.map(([v, l]) => h('option', { value: v, selected: v === cur }, l)));
