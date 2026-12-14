@@ -109,8 +109,8 @@ function matesPanel(D) {
   if (!leagues.length) return '';
   let L = leagues[0];
   const body = h('div');
-  const style = p => p.mad == null ? '–' : p.mad <= 4 ? 'Follows ADP' : p.mad <= 7 ? 'Mostly ADP' : 'Goes his own way';
-  const pref = p => Object.entries(p.posPref || {}).filter(([, v]) => Math.abs(v) >= 0.25).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+  const style = p => p.mad == null || p.drafts < 5 ? 'Too few drafts' : p.mad <= 4 ? 'Follows ADP' : p.mad <= 7 ? 'Mostly ADP' : 'Goes his own way';
+  const pref = p => (p.picks || 0) < 15 ? [] : Object.entries(p.posPref || {}).filter(([, v]) => Math.abs(v) >= 0.25).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
     .map(([ps, v]) => h('span', { class: v > 0 ? 'pos' : 'neg', style: { marginRight: '6px' } }, `${ps} ${v > 0 ? '+' : ''}${Math.round(v * 100)}%`));
   const draw = () => body.replaceChildren(table([
     { key: 'owner', label: 'Owner', n: false, fmt: (v, r) => h('a', { href: `#/owner/${r.oid}` }, v) },
@@ -119,7 +119,7 @@ function matesPanel(D) {
     { key: 'style', label: 'Style', n: false },
     { key: 'reach', label: 'Reaches', n: true, fmt: v => v == null ? '–' : Math.round(v * 100) + '%' },
     { key: 'pref', label: 'Takes more / fewer than the room', n: false, fmt: (v, r) => h('span', {}, ...pref(r.p)) },
-    { key: 'big', label: 'Biggest reaches', n: false, fmt: (v, r) => h('span', { class: 'small' }, (r.p.reaches || []).slice(0, 3).map(x => `${x.name} ${x.y} (${slotLabel(Math.ceil(x.at / 12), ((x.at - 1) % 12) + 1)}, ADP ${x.adp.toFixed(0)})`).join(' · ')) },
+    { key: 'big', label: 'Biggest reaches', n: false, fmt: (v, r) => h('span', { class: 'small' }, [...new Map((r.p.reaches || []).map(x => [x.name + x.y, x])).values()].slice(0, 3).map(x => `${x.name} ${x.y} (${slotLabel(Math.ceil(x.at / 12), ((x.at - 1) % 12) + 1)}, ADP ${x.adp.toFixed(0)})`).join(' · ')) },
   ], L.teams.filter(t => t !== L.me && O[t.ownerId]).map(t => { const p = O[t.ownerId]; return { owner: t.owner, oid: t.ownerId, drafts: p.drafts, mad: p.mad, style: style(p), reach: p.reach, p }; }), { sortKey: 'mad' }));
   draw();
   return h('div', { class: 'panel' }, h('h2', {}, 'Your draftmates'),
