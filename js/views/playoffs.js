@@ -65,7 +65,8 @@ function header() {
       stat(`${mine.length}/${M.leagues.length}`, 'leagues in the playoffs'),
       stat(titles.toFixed(2), 'expected titles'),
       stat(pct(atLeastOne), 'chance of at least one title')),
-    h('div', { class: 'small muted', style: { marginTop: '10px' } }, 'Odds from the season simulator: projections, weekly variance and injuries, with finished playoff weeks replayed from their real scores. Byes count as advancing.'));
+    h('div', { class: 'small muted', style: { marginTop: '10px' } }, 'Odds from the season simulator: projections, weekly variance and injuries, with finished playoff weeks replayed from their real scores. Byes count as advancing.'),
+    M.week < wk ? h('div', { class: 'small', style: { marginTop: '6px', color: C.heat } }, `Seeds shown from current standings. Until Sleeper finalizes week ${M.week} the simulator still treats seeding as open, so a few odds (byes, likely opponents) won't add up yet.`) : '');
 }
 
 function arena(L, B, liveL) {
