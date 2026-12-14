@@ -1,7 +1,8 @@
 // Playoff lobby: every league's bracket, your matchups this week, live scores, and the odds of each team getting
 // through each round (from the season simulator, which replays finished playoff weeks with their real scores).
 // Loaded only when opened.
-import { M } from '../model.js';
+import { M, playerWeekPts, posOf } from '../model.js';
+import { bestLineup } from '../lineup.js';
 import { h } from '../util.js';
 
 const SL = 'https://api.sleeper.app/v1';
@@ -37,6 +38,71 @@ function half(B, slots, r) {
   return slots.filter(Boolean).map(t => ({ t, p: B.reach(t, r) })).filter(x => x.p >= 0.005).sort((a, b) => b.p - a.p);
 }
 
+// ---------- rooting interests ----------
+// Who's starting in your game this round: Sleeper's set lineups when they exist, else the best projected lineup.
+const lineups = {}; // `${league}:${week}` -> {rid: [player ids]}
+async function loadLineups(L, wk) {
+  const k = L.id + ':' + wk; if (lineups[k]) return lineups[k];
+  const ms = await fetch(`${SL}/league/${L.id}/matchups/${wk}`).then(r => r.ok ? r.json() : []).catch(() => []);
+  lineups[k] = Object.fromEntries(ms.map(m => [m.roster_id, (m.starters || []).filter(id => id && id !== '0')]));
+  return lineups[k];
+}
+function starters(L, t, wk) {
+  const set = lineups[L.id + ':' + wk]?.[t.rid];
+  const pts = id => playerWeekPts(L, id, wk);
+  if (set && set.length) return set.map(id => ({ id, p: pts(id) }));
+  const ptsMap = Object.fromEntries(t.players.filter(id => !(t.reserve || []).includes(id) && !(t.taxi || []).includes(id)).map(id => [id, pts(id)]));
+  return [...bestLineup(Object.keys(ptsMap), ptsMap, posOf, L.slots).starters].map(id => ({ id, p: ptsMap[id] }));
+}
+// my game this round, if I have one: {wk, opp, p}
+function myGame(L, B) {
+  const me = L.me, r = B.cur, A = B.adv(me);
+  if (!B.seedOf.has(me.rid) || (B.started && r > 0 && (A[r - 1] ?? 0) < 0.005)) return null;
+  const i = B.slots.findIndex(t => t === me), span = 2 ** (r + 1), start = Math.floor(i / span) * span, mh = i < start + span / 2 ? 0 : 1;
+  const other = half(B, B.slots.slice(start + (1 - mh) * span / 2, start + (2 - mh) * span / 2), r);
+  if (!other.length) return null;
+  const myP = r === 0 ? 1 : (A[r - 1] ?? 0);
+  return { wk: L.playoffStart + r, opp: other[0].t, p: myP ? (A[r] ?? 0) / myP : 0 };
+}
+const pl = id => { const p = M.players[id] || {}; return { name: p.full_name || (p.team ? `${p.team} D/ST` : id), pos: p.position || '', team: p.team || '' }; };
+
+function rootLists(L, B) {
+  const g = myGame(L, B); if (!g) return '';
+  const mine = starters(L, L.me, g.wk).sort((a, b) => b.p - a.p).slice(0, 5), theirs = starters(L, g.opp, g.wk).sort((a, b) => b.p - a.p).slice(0, 5);
+  const list = (arr, color) => arr.map(x => { const P = pl(x.id); return h('div', { class: 'row', style: { justifyContent: 'space-between', gap: '6px', fontSize: '13px' } },
+    h('span', {}, h('b', { style: { color } }, P.name), h('span', { class: 'muted small' }, ` ${P.pos} ${P.team}`)), h('span', { class: 'muted small' }, pts(x.p))); });
+  return h('div', { class: 'grid g2', style: { gap: '12px', marginTop: '12px' } },
+    h('div', {}, h('div', { class: 'small', style: { fontWeight: 700, marginBottom: '4px' } }, '📣 Root for'), list(mine, C.me)),
+    h('div', {}, h('div', { class: 'small', style: { fontWeight: 700, marginBottom: '4px' } }, `🙅 Root against (${g.opp.owner})`), list(theirs, C.them)));
+}
+
+// across every game you're in: who to cheer and who to boo, weighted by how close the game is (a coin flip matters most)
+function rootingGuide() {
+  const net = new Map();
+  for (const L of M.leagues) {
+    const B = setup(L), g = myGame(L, B); if (!g) continue;
+    const w = 0.25 + 3 * g.p * (1 - g.p); // 0.25 for a lock, 1 for a coin flip
+    const add = (id, sign, p) => { const e = net.get(id) || { id, score: 0, for: [], against: [] }; e.score += sign * w * p; (sign > 0 ? e.for : e.against).push(L.nick); net.set(id, e); };
+    for (const x of starters(L, L.me, g.wk)) if (x.p > 0) add(x.id, 1, x.p);
+    for (const x of starters(L, g.opp, g.wk)) if (x.p > 0) add(x.id, -1, x.p);
+  }
+  if (!net.size) return '';
+  const all = [...net.values()];
+  const cheer = all.filter(e => e.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
+  const boo = all.filter(e => e.score < 0).sort((a, b) => a.score - b.score).slice(0, 10);
+  const torn = all.filter(e => e.for.length && e.against.length).sort((a, b) => (b.for.length + b.against.length) - (a.for.length + a.against.length)).slice(0, 6);
+  const line = (e, color) => { const P = pl(e.id); return h('div', { style: { padding: '3px 0', fontSize: '13px' } },
+    h('b', { style: { color } }, P.name), h('span', { class: 'muted small' }, ` ${P.pos} ${P.team} · `), h('span', { class: 'small' }, (color === C.me ? e.for : e.against).join(', '))); };
+  return h('div', { class: 'panel' },
+    h('h2', {}, '📣 This week\'s rooting guide'),
+    h('div', { class: 'muted small', style: { marginBottom: '8px' } }, 'Starters in all your playoff games this week, ranked by how much they swing them: projection, how many of your games they are in, and how close those games are.'),
+    h('div', { class: 'grid g3' },
+      h('div', {}, h('div', { style: { fontWeight: 800, marginBottom: '4px' } }, 'Cheer 🙌'), cheer.map(e => line(e, C.me))),
+      h('div', {}, h('div', { style: { fontWeight: 800, marginBottom: '4px' } }, 'Boo 👎'), boo.map(e => line(e, C.them))),
+      h('div', {}, h('div', { style: { fontWeight: 800, marginBottom: '4px' } }, 'Conflicted 😬'), torn.length ? torn.map(e => { const P = pl(e.id); return h('div', { style: { padding: '3px 0', fontSize: '13px' } },
+        h('b', {}, P.name), h('div', { class: 'small muted' }, `for you in ${e.for.join(', ')} · against you in ${e.against.join(', ')}`)); }) : h('div', { class: 'muted small' }, 'Nobody. Clean conscience.'))));
+}
+
 export default async function playoffsView() {
   const root = h('div');
   const live = {}; // league id -> {rid: points} for the week being played
@@ -44,10 +110,11 @@ export default async function playoffsView() {
     const all = M.leagues.map(L => ({ L, B: setup(L) }));
     const inn = all.filter(x => x.B.seedOf.has(x.L.me.rid)).sort((a, b) => (b.B.adv(b.L.me).at(-1) || 0) - (a.B.adv(a.L.me).at(-1) || 0));
     const outL = all.filter(x => !x.B.seedOf.has(x.L.me.rid));
-    root.replaceChildren(header(live), h('div', { class: 'grid g2' }, inn.map(({ L, B }) => arena(L, B, live[L.id]))),
+    root.replaceChildren(header(live), rootingGuide(), h('div', { class: 'grid g2' }, inn.map(({ L, B }) => arena(L, B, live[L.id]))),
       outL.length ? h('div', { class: 'panel' }, h('span', { class: 'muted' }, `🍿 Spectating: ${outL.map(x => x.L.nick).join(', ')}`),
         ...outL.map(({ L, B }) => h('details', { style: { marginTop: '6px' } }, h('summary', { class: 'small muted', style: { cursor: 'pointer' } }, `${L.nick} bracket`), bracket(L, B, live[L.id])))) : '');
   };
+  await Promise.all(M.leagues.map(L => { const g = myGame(L, setup(L)); return g ? loadLineups(L, g.wk) : null; }));
   draw();
   // live scores while a playoff week is being played; refreshes every minute while the page is open
   const anyLive = M.leagues.some(L => M.week >= L.playoffStart);
@@ -91,6 +158,7 @@ function arena(L, B, liveL) {
       h('div', {}, h('span', { style: { fontSize: '20px', fontWeight: 800 } }, L.nick), h('span', { class: 'muted', style: { marginLeft: '8px' } }, `#${mySeed} seed`)),
       out ? h('span', { class: 'muted' }, 'Knocked out 💀') : h('span', { style: { fontWeight: 700 } }, `🏆 ${pct(champ)} to win it all`)),
     out ? '' : matchCard(L, B, liveL),
+    out ? '' : rootLists(L, B),
     out ? '' : h('div', { class: 'row', style: { gap: '6px', marginTop: '12px' } }, h('span', { class: 'muted small' }, 'Road to the trophy:'), ...steps),
     h('details', { style: { marginTop: '10px' } }, h('summary', { class: 'small muted', style: { cursor: 'pointer' } }, 'Bracket'), bracket(L, B, liveL)));
 }
