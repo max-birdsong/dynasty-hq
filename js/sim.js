@@ -25,7 +25,7 @@ export function simulate(L, { runs = 2000, params = DEFAULT_PARAMS, seed = null 
   const randn = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const P = { ...DEFAULT_PARAMS, ...params, injRates: { ...DEFAULT_PARAMS.injRates, ...(params.injRates || {}) } };
   const rids = L.teams.map(t => t.rid);
-  const res = Object.fromEntries(rids.map(r => [r, { playoff: 0, title: 0, wins: 0, seed: 0, final: 0, bye: 0, pts: 0, slot: 0, slotDist: new Array(rids.length + 1).fill(0) }]));
+  const res = Object.fromEntries(rids.map(r => [r, { playoff: 0, title: 0, wins: 0, seed: 0, final: 0, bye: 0, pts: 0, slot: 0, slotDist: new Array(rids.length + 1).fill(0), adv: [] }]));
   // max PF (potential points): current value plus simulated scores scaled by each team's own ratio of potential to actual so far
   const seedTitle = new Array(rids.length + 1).fill(0);
   const mpRatio = Object.fromEntries(L.teams.map(t => [t.rid, t.fpts > 0 && t.ppts > 0 ? Math.max(1, t.ppts / t.fpts) : 1.08]));
@@ -78,7 +78,7 @@ export function simulate(L, { runs = 2000, params = DEFAULT_PARAMS, seed = null 
         // scaled the way the data says spread grows with the projection; normal curve if not calibrated
         const noise = nz ? nz.c * Math.pow(Math.max(1, base), nz.gamma) * nz.z[Math.floor(rand() * nz.z.length)]
           : base * P.sdWeek * randn();
-        score[rid][wk] = Math.max(0, base + noise);
+        score[rid][wk] = L.actual?.[wk]?.[rid] ?? Math.max(0, base + noise);
       }
     }
     const W = {}, PF = {}, MP = {};
@@ -110,6 +110,8 @@ export function simulate(L, { runs = 2000, params = DEFAULT_PARAMS, seed = null 
         exit[win === a ? b : a] = round;
         next.push(win);
       }
+      // adv[r]: share of seasons a team is still alive after playoff round r (byes count as advancing)
+      for (const rid of next) if (rid != null) res[rid].adv[round] = (res[rid].adv[round] || 0) + 1;
       if (next.length === 2) next.forEach(rid => rid != null && res[rid].final++);
       slots = next; wk++; round++;
     }
@@ -120,7 +122,7 @@ export function simulate(L, { runs = 2000, params = DEFAULT_PARAMS, seed = null 
     const po = seeds.slice().sort((a, b) => (exit[a] ?? 0) - (exit[b] ?? 0) || seedOf[b] - seedOf[a]);
     [...non, ...po].forEach((rid, i) => { res[rid].slot += i + 1; res[rid].slotDist[i + 1]++; });
   }
-  for (const rid of rids) { for (const k of Object.keys(res[rid])) if (k !== 'slotDist') res[rid][k] /= runs; res[rid].slotDist = res[rid].slotDist.map(c => c / runs); }
+  for (const rid of rids) { for (const k of Object.keys(res[rid])) if (k !== 'slotDist' && k !== 'adv') res[rid][k] /= runs; res[rid].slotDist = res[rid].slotDist.map(c => c / runs); res[rid].adv = Array.from({ length: rounds }, (_, i) => (res[rid].adv[i] || 0) / runs); }
   Object.defineProperty(res, '_seedTitle', { value: seedTitle.map(c => c / runs), enumerable: false });
   Object.defineProperty(res, '_format', { value: { n, size, teams: rids.length }, enumerable: false });
   // Humility: blend the model's title odds with real-league base rates. Across 900 real-money 12-team leagues

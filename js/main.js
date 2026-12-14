@@ -15,7 +15,8 @@ import trophiesView from './views/trophies.js';
 // owner profiles load their module (and their data) only when opened
 const ownerView = (...a) => import('./views/owner.js').then(m => m.default(...a));
 const draftView = (...a) => import('./views/draft.js').then(m => m.default(...a));
-const routes = { draft: draftView, owner: ownerView, '': dashboard, league: leagueView, owners: ownersView, trades: tradesView, values: valuesView, waivers: waiversView, buzz: buzzView, trophies: trophiesView, settings: settingsView };
+const playoffsView = (...a) => import('./views/playoffs.js').then(m => m.default(...a));
+const routes = { playoffs: playoffsView, draft: draftView, owner: ownerView, '': dashboard, league: leagueView, owners: ownersView, trades: tradesView, values: valuesView, waivers: waiversView, buzz: buzzView, trophies: trophiesView, settings: settingsView };
 const app = $('#app');
 
 export async function route() {

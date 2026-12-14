@@ -217,6 +217,11 @@ async function buildLeague(lg) {
     }
   });
   L.regWeeks = weeks.filter(w => w >= M.week);
+  // finished playoff weeks: real scores, so the simulator replays what already happened instead of guessing it
+  L.actual = {};
+  const done = []; for (let w = L.playoffStart; w < M.week && w <= M.lastWeek; w++) done.push(w);
+  const pm = await pool(done, 4, w => api.matchups(id, w, true).catch(() => []));
+  done.forEach((w, i) => { const a = {}; for (const m of pm[i] || []) a[m.roster_id] = m.points || 0; if (Object.keys(a).length) L.actual[w] = a; });
   computeWeekly(L);
   return L;
 }
@@ -288,7 +293,7 @@ export function simInput(L, weeklyOverride = {}, injOverride = {}) {
     draftOrder: L.draftOrder,
     weekly: { ...L.weekly, ...weeklyOverride }, inj: { ...L.inj, ...injOverride }, adj,
     lineupFn: (ids, pts) => bestLineup(ids, pts, posOf, L.slots).total,
-    schedule: L.schedule, regWeeks: L.regWeeks, firstWeek: M.week,
+    schedule: L.schedule, regWeeks: L.regWeeks, firstWeek: M.week, actual: L.actual,
     playoffStart: L.playoffStart, playoffTeams: L.playoffTeams, median: L.median,
   };
 }
@@ -305,7 +310,7 @@ function hash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h 
 export function simFp(L) {
   const S = settings();
   const noFit = (k, v) => k === 'playoffFit' ? undefined : v; // the background seed check writes here; it isn't an input
-  return hash(JSON.stringify([M.week, L.season, S.simRuns, S.sim, S.draftOrder?.[L.id], simParams(),
+  return hash(JSON.stringify(['sim2', L.actual, M.week, L.season, S.simRuns, S.sim, S.draftOrder?.[L.id], simParams(),
     L.teams.map(t => [t.rid, t.wins, t.losses, t.ties, Math.round(t.fpts || 0), Math.round(t.ppts || 0), [...t.players].sort().join(',')]),
     Object.entries(L.weekly || {}).map(([r, w]) => [r, Object.values(w).map(x => Math.round(x || 0))])], noFit));
 }
