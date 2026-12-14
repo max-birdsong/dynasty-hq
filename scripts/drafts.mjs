@@ -64,14 +64,16 @@ await pool([...leagues.values()], 8, async ({ l, y }) => {
     drafts.push({ y, sf, n, rounds: d.settings?.rounds || 4, lid: l.league_id, picks: picks.map(p => ({ id: p.player_id, no: p.pick_no, rd: p.round, by: p.picked_by, pos: p.metadata?.position || players[p.player_id]?.position })) });
   }
 });
-console.log(`${drafts.length} rookie drafts, ${calls} API calls`);
+// all of Max's leagues are Superflex: 1QB drafts would skew ADP and the draftmate profiles
+for (let i = drafts.length - 1; i >= 0; i--) if (!drafts[i].sf) drafts.splice(i, 1);
+console.log(`${drafts.length} Superflex rookie drafts, ${calls} API calls`);
 
 // picks on a 12-team scale, so 1.06 in a 10-team league lines up with 1.07 in a 12-team one
 const scaled = (no, n) => Math.round(1 + (no - 1) * 12 / n);
 
 // ADP and availability by pick, per season and format
 const adp = {};
-for (const y of seasons) for (const fmt of ['sf', '1qb']) {
+for (const y of seasons) for (const fmt of ['sf']) {
   const ds = drafts.filter(d => d.y === y && (d.sf ? 'sf' : '1qb') === fmt);
   if (ds.length < 5) continue;
   const by = {};

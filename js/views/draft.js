@@ -59,8 +59,7 @@ function picksPanel(picks, y) {
       { key: 'slot', label: 'Projected', n: false, fmt: (v, r) => r.slot ? h('span', {}, h('b', {}, slotLabel(r.rd, r.slot)), h('span', { class: 'muted' }, ` ${Math.round(r.p * 100)}%${r.lo !== r.hi ? ` · range ${slotLabel(r.rd, r.lo)}–${slotLabel(r.rd, r.hi)}` : ' · locked'}`)) : '–' },
       { key: 'tat', label: 'Sanderson', n: true, fmt: v => fmt(v) },
       { key: 'fc', label: 'FC', n: true, fmt: v => fmt(v) },
-      { key: 'fmt', label: 'Format', n: false },
-    ], picks.map(p => ({ ...p, league: p.L.nick, pick: `${ORD[p.rd]}${p.own ? '' : ` (${p.orig})`}`, fmt: p.sf ? 'SF' : '1QB' })), { sortKey: null }));
+    ], picks.map(p => ({ ...p, league: p.L.nick, pick: `${ORD[p.rd]}${p.own ? '' : ` (${p.orig})`}` })), { sortKey: null }));
 }
 
 // ---------- class board: ADP and availability by pick ----------
@@ -68,19 +67,18 @@ function board(D, picks, y) {
   const seasons = Object.keys(D.adp || {}).sort().reverse();
   if (!seasons.length) return h('div', { class: 'panel' }, h('h2', {}, 'Class board'), empty('No rookie drafts in the scan yet.'));
   let season = seasons.includes(y) ? y : seasons[0];
-  const sfMine = picks.filter(p => p.sf).length >= picks.filter(p => !p.sf).length;
-  let fmtKey = sfMine ? 'sf' : '1qb', upto = 24, filter = '';
+  const fmtKey = 'sf'; let upto = 24, filter = '';
   const body = h('div');
   const draw = () => {
     const A = D.adp[season]?.[fmtKey];
-    if (!A) { body.replaceChildren(empty(`No ${fmtKey.toUpperCase()} drafts for ${season} in the scan.`)); return; }
+    if (!A) { body.replaceChildren(empty(`No Superflex drafts for ${season} in the scan.`)); return; }
     // columns where you pick (projected), in this format, for the upcoming class
-    const mine = new Set(season === y ? picks.filter(p => p.sf === (fmtKey === 'sf') && p.slot).map(p => (p.rd - 1) * 12 + Math.round(p.slot * 12 / p.n)) : []);
+    const mine = new Set(season === y ? picks.filter(p => p.slot).map(p => (p.rd - 1) * 12 + Math.round(p.slot * 12 / p.n)) : []);
     const cols = Array.from({ length: upto }, (_, i) => i + 1);
     const rows = A.players.filter(p => !filter || p.pos === filter).filter(p => p.adp <= upto + 6);
     const cell = v => { const a = v / 100; return h('td', { title: `${v}% still available`, style: { background: `rgba(59,130,246,${(a * 0.85).toFixed(2)})`, color: a > 0.55 ? '#fff' : 'inherit', textAlign: 'center', fontSize: '11px', padding: '2px 3px' } }, v >= 99 ? '' : v <= 1 ? '·' : v); };
     body.replaceChildren(
-      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, `${A.drafts} ${fmtKey.toUpperCase()} rookie drafts in ${season} from leagues your draftmates are in. Each cell: how often the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
+      h('div', { class: 'small muted', style: { margin: '4px 0 8px' } }, `${A.drafts} Superflex rookie drafts in ${season} from leagues your draftmates are in. Each cell: how often the player was still on the board at that pick (12-team scale).${mine.size ? ' Bold columns are your projected picks.' : ''}`),
       h('div', { style: { overflowX: 'auto' } }, h('table', { class: 'small', style: { borderCollapse: 'collapse' } },
         h('thead', {}, h('tr', {}, h('th', { style: { textAlign: 'left' } }, 'ADP'), h('th', { style: { textAlign: 'left' } }, 'Player'), h('th', {}, 'n'),
           cols.map(c => h('th', { style: { fontSize: '10px', padding: '2px', fontWeight: mine.has(c) ? 800 : 400, color: mine.has(c) ? 'var(--accent)' : 'var(--muted)' } }, slotLabel(Math.ceil(c / 12), ((c - 1) % 12) + 1))))),
@@ -95,7 +93,6 @@ function board(D, picks, y) {
   return h('div', { class: 'panel' }, h('h2', {}, 'Class board: ADP and availability by pick'),
     h('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap' } },
       sel(seasons.map(s => [s, `${s} class${s === y ? '' : s < y ? ' (past)' : ''}`]), season, v => season = v),
-      sel([['sf', 'Superflex'], ['1qb', '1QB']], fmtKey, v => fmtKey = v),
       sel([['', 'All positions'], ['QB', 'QB'], ['RB', 'RB'], ['WR', 'WR'], ['TE', 'TE']], filter, v => filter = v),
       sel([[12, 'Round 1'], [24, 'Rounds 1-2'], [36, 'Rounds 1-3']].map(([v, l]) => [String(v), l]), String(upto), v => upto = +v)),
     season !== y ? h('div', { class: 'small', style: { marginTop: '6px' } }, `The ${y} class has no drafts yet: this fills in from the first rookie drafts in the spring. Showing ${season} so you can see how your rooms drafted.`) : '',
@@ -123,7 +120,7 @@ function matesPanel(D) {
   ], L.teams.filter(t => t !== L.me && O[t.ownerId]).map(t => { const p = O[t.ownerId]; return { owner: t.owner, oid: t.ownerId, drafts: p.drafts, mad: p.mad, style: style(p), reach: p.reach, p }; }), { sortKey: 'mad' }));
   draw();
   return h('div', { class: 'panel' }, h('h2', {}, 'Your draftmates'),
-    h('div', { class: 'small muted', style: { marginBottom: '6px' } }, 'From every rookie draft in each owner\'s dynasty leagues (last three seasons). Distance from ADP is in picks on a 12-team scale; a reach is a pick 6+ spots ahead of ADP. Position lean compares his picks with what the room takes in the same rounds.'),
+    h('div', { class: 'small muted', style: { marginBottom: '6px' } }, 'From every Superflex rookie draft in each owner\'s dynasty leagues (last three seasons). Distance from ADP is in picks on a 12-team scale; a reach is a pick 6+ spots ahead of ADP. Position lean compares his picks with what the room takes in the same rounds.'),
     h('select', { onchange: e => { L = leagues.find(x => x.id === e.target.value); draw(); } }, leagues.map(x => h('option', { value: x.id }, x.nick))),
     body);
 }
