@@ -64,13 +64,16 @@ function myGame(L, B) {
   const myP = r === 0 ? 1 : (A[r - 1] ?? 0);
   return { wk: L.playoffStart + r, opp: other[0].t, p: myP ? (A[r] ?? 0) / myP : 0 };
 }
+const isOut = id => ['Out', 'IR', 'PUP', 'Sus'].includes(M.players[id]?.injury_status);
 const pl = id => { const p = M.players[id] || {}; return { name: p.full_name || (p.team ? `${p.team} D/ST` : id), pos: p.position || '', team: p.team || '' }; };
 
 function rootLists(L, B) {
   const g = myGame(L, B); if (!g) return '';
   const mine = starters(L, L.me, g.wk).sort((a, b) => b.p - a.p).slice(0, 5), theirs = starters(L, g.opp, g.wk).sort((a, b) => b.p - a.p).slice(0, 5);
   const list = (arr, color) => arr.map(x => { const P = pl(x.id); return h('div', { class: 'row', style: { justifyContent: 'space-between', gap: '6px', fontSize: '13px' } },
-    h('span', {}, h('b', { style: { color } }, P.name), h('span', { class: 'muted small' }, ` ${P.pos} ${P.team}`)), h('span', { class: 'muted small' }, pts(x.p))); });
+    h('span', {}, h('b', { style: { color, textDecoration: isOut(x.id) ? 'line-through' : 'none' } }, P.name), h('span', { class: 'muted small' }, ` ${P.pos} ${P.team}`),
+      isOut(x.id) ? h('span', { class: 'warn small', style: { fontWeight: 700 } }, ` ${M.players[x.id].injury_status}${color === C.me ? ', still in your lineup!' : ''}`) : ''),
+    h('span', { class: 'muted small' }, pts(x.p))); });
   return h('div', { class: 'grid g2', style: { gap: '12px', marginTop: '12px' } },
     h('div', {}, h('div', { class: 'small', style: { fontWeight: 700, marginBottom: '4px' } }, '📣 Root for'), list(mine, C.me)),
     h('div', {}, h('div', { class: 'small', style: { fontWeight: 700, marginBottom: '4px' } }, `🙅 Root against (${g.opp.owner})`), list(theirs, C.them)));
@@ -83,8 +86,8 @@ function rootingGuide() {
     const B = setup(L), g = myGame(L, B); if (!g) continue;
     const w = 0.25 + 3 * g.p * (1 - g.p); // 0.25 for a lock, 1 for a coin flip
     const add = (id, sign, p) => { const e = net.get(id) || { id, score: 0, for: [], against: [] }; e.score += sign * w * p; (sign > 0 ? e.for : e.against).push(L.nick); net.set(id, e); };
-    for (const x of starters(L, L.me, g.wk)) if (x.p > 0) add(x.id, 1, x.p);
-    for (const x of starters(L, g.opp, g.wk)) if (x.p > 0) add(x.id, -1, x.p);
+    for (const x of starters(L, L.me, g.wk)) if (x.p > 0 && !isOut(x.id)) add(x.id, 1, x.p);
+    for (const x of starters(L, g.opp, g.wk)) if (x.p > 0 && !isOut(x.id)) add(x.id, -1, x.p);
   }
   if (!net.size) return '';
   const all = [...net.values()];
