@@ -701,6 +701,22 @@
 "takes": 0,
 "raw": 2,
 "v": 3
+},
+"c993b0ba-f8aa-11f1-87a2-93ca3ff8bace": {
+"show": "Dynasty Nerds",
+"title": "Biggest Winners of the 2026 Rookie Class | Dynasty Fantasy Football Podcast Ep. 969",
+"date": "2026-12-15T17:25:00+00:00",
+"takes": 0,
+"raw": 14,
+"v": 3
+},
+"ddab3076-4fb2-41a6-9d54-0bbd57c48354": {
+"show": "Under The Helmet",
+"title": "Dynasty Trade Deadlines: Pros and Cons, Future Deposits, Real Life Examples",
+"date": "2026-12-15T08:21:00+00:00",
+"takes": 1,
+"raw": 3,
+"v": 3
 }
 },
 "takes": [
@@ -3743,19 +3759,35 @@
 "audio": "https://pdst.fm/e/chrt.fm/track/GB12G2/traffic.megaphone.fm/DMALLC1751001278.mp3",
 "link": "",
 "guid": "7f7127d8-f7ec-11f1-aa2a-0bc9ea11fff9"
+},
+{
+"pid": "12524",
+"player": "Shedeur Sanders",
+"stance": "sell",
+"quote": "if the Browns signed someone in free agency, all of a sudden Shudor Sanders is worth what? Nothing.",
+"t": 1300,
+"price": null,
+"price_dir": null,
+"speaker": "Chad Parsons",
+"show": "Under The Helmet",
+"episode": "Dynasty Trade Deadlines: Pros and Cons, Future Deposits, Real Life Examples",
+"date": "2026-12-15T08:21:00+00:00",
+"audio": "https://pscrb.fm/rss/p/mgln.ai/e/1385/injector.simplecastaudio.com/f9bf8f69-2f80-4e8c-b894-36a913357b20/episodes/5ef734fb-f002-4567-b09b-cc491a3c0e11/audio/128/default.mp3?aid=rss_feed&awCollectionId=f9bf8f69-2f80-4e8c-b894-36a913357b20&awEpisodeId=5ef734fb-f002-4567-b09b-cc491a3c0e11&feed=iZeauK7Q",
+"link": "https://bleav.com/shows/dynasty-fantasy-football-under-the-helmet/?post_type=gp_podcast_episode&p=1035",
+"guid": "ddab3076-4fb2-41a6-9d54-0bbd57c48354"
 }
 ],
-"updated": "2026-12-14T20:51:28.826262+00:00",
+"updated": "2026-12-16T00:21:36.342510+00:00",
 "log": [
-"run 2026-12-14T20:51 model claude-haiku-5-5",
+"run 2026-12-16T00:21 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 192 episodes in feed",
 "FantasyPros Dynasty: 424 episodes in feed",
-"Dynasty Nerds: 993 episodes in feed",
-"Dynasty Nerds | The Biggest Risers of the Season! | Dynasty Fantasy Football: 85 MB, 1266 segments in 267s",
-"  -> 6 takes kept of 15",
+"Dynasty Nerds: 994 episodes in feed",
+"Dynasty Nerds | Biggest Winners of the 2026 Rookie Class | Dynasty Fantasy F: 39 MB, 446 segments in 79s",
+"  -> 0 takes kept of 14",
 "Fantasy Football Today Dynasty: 264 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Chuba Hubbard, Jameson Williams The Pivotal Player Review fo: 20 MB, 189 segments in 66s",
-"  -> 0 takes kept of 2"
+"Under The Helmet | Dynasty Trade Deadlines: Pros and Cons, Future Deposits, Rea: 26 MB, 383 segments in 64s",
+"  -> 1 takes kept of 3"
 ]
 }
