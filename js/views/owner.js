@@ -47,8 +47,12 @@ async function load(uid, S, status, shared) {
     const ttl = l._cur ? 20 * MIN : 30 * DAY;
     const rs = await get(`${SL}/league/${l.league_id}/rosters`, ttl) || [];
     const me = rs.find(r => r.owner_id === uid || (r.co_owners || []).includes(uid));
-    const out = { l, rid: me?.roster_id, rec: me?.settings ? { w: me.settings.wins || 0, l: me.settings.losses || 0, t: me.settings.ties || 0 } : null, drafts: [], future: null };
+    const out = { l, rid: me?.roster_id, rec: me?.settings ? { w: me.settings.wins || 0, l: me.settings.losses || 0, t: me.settings.ties || 0 } : null, drafts: [], future: null, sales: [] };
     if (!me) return out;
+    // every time his own 1st left his hands in this league-season, and when (offseason trades sit in week 0/1)
+    const wks = await pool(Array.from({ length: 19 }, (_, w) => w), 4, w => get(`${SL}/league/${l.league_id}/transactions/${w}`, ttl));
+    for (const tx of wks) for (const t of tx || []) if (t.type === 'trade' && t.status === 'complete')
+      for (const d of t.draft_picks || []) if (d.round === 1 && d.roster_id === me.roster_id && d.previous_owner_id === me.roster_id) out.sales.push({ season: +d.season, ts: t.status_updated || t.created });
     const ds = await get(`${SL}/league/${l.league_id}/drafts`, l._cur ? 6 * HOUR : 30 * DAY) || [];
     for (const d of ds) {
       if (d.status !== 'complete' || (d.settings?.rounds || 99) > 6) continue; // rookie drafts only, not startups
@@ -67,7 +71,7 @@ async function load(uid, S, status, shared) {
   status.textContent = `${dynNow} dynasty leagues this season (${allNow} leagues in all) · ${ls.length} dynasty league-seasons since ${cur - SEASONS_BACK} read`;
 
   S.summary.replaceChildren(summaryPanel(per, cur, dynNow, allNow));
-  S.draft.replaceChildren(draftPanel(per));
+  S.draft.replaceChildren(draftPanel(per), salesPanel(per));
   S.picks.replaceChildren(picksPanel(per));
 }
 
@@ -118,6 +122,40 @@ function draftPanel(per) {
     svg,
     h('div', { class: 'small' }, `Kept his own 1st ${k}/${n} times (${n ? Math.round(k / n * 100) : 0}%) · picks 1-${third}: ${grp(1, third)} · ${third + 1}-${2 * third}: ${grp(third + 1, 2 * third)} · ${2 * third + 1}-${maxSlot}: ${grp(2 * third + 1, maxSlot)}`),
     h('div', { class: 'muted small' }, k / Math.max(1, n) < 0.5 ? 'He usually moves his own 1st before the draft: a likely seller of future 1sts.' : 'He usually holds his own 1st into the draft.'));
+}
+
+// When he trades his own 1st away: before the season that sets it (a true future pick), during it, or after it
+// (when he knows about where it lands). That decides when to ask him for it.
+function salesPanel(per) {
+  const all = [];
+  for (const p of per) for (const s of p.sales || []) {
+    const start = Date.UTC(s.season - 1, 8, 1), end = Date.UTC(s.season, 0, 12);
+    const when = s.ts < start ? 'early' : s.ts <= end ? 'during' : 'after';
+    const d = p.drafts.find(x => +x.season === s.season);
+    all.push({ ...s, when, slot: when === 'after' && d ? d.slot : null, teams: d?.teams || 12, lg: p.l.name });
+  }
+  if (!all.length) return h('div', { class: 'panel' }, h('h2', {}, 'When he sells his own 1st'), empty('He hasn’t traded away his own 1st in the leagues read.'));
+  const n = all.length, c = k => all.filter(x => x.when === k).length;
+  const E = c('early'), D = c('during'), A = c('after');
+  const slots = all.filter(x => x.slot); const late = slots.filter(x => x.slot > x.teams * 2 / 3).length;
+  const tile = (num, label, sub, hot) => h('div', { style: { flex: '1 1 160px', padding: '12px 14px', borderRadius: '10px', background: hot ? 'rgba(59,130,246,.12)' : 'var(--panel2, rgba(0,0,0,.03))', border: hot ? '2px solid var(--accent)' : '1px solid var(--line)' } },
+    h('div', { style: { fontSize: '28px', fontWeight: 800 } }, `${num}`, h('span', { class: 'muted', style: { fontSize: '14px', fontWeight: 600 } }, ` / ${n}`)),
+    h('div', { style: { fontWeight: 700 } }, label), h('div', { class: 'muted small' }, sub));
+  const top = Math.max(E, D, A);
+  const take = A === top
+    ? `Sells once his finish is known${slots.length ? ` (${late}/${slots.length} of those were late 1sts)` : ''}. Best time to ask: between the end of the season and the rookie draft.`
+    : E === top ? 'Sells future 1sts well ahead, often bundled. Ask for next year’s 1st any time; he doesn’t wait to see how his team does.'
+    : 'Sells during the season, often for a playoff push. Ask while he’s chasing a title.';
+  const dur = all.filter(x => x.when === 'during').sort((a, b) => b.ts - a.ts).slice(0, 6);
+  return h('div', { class: 'panel', style: { borderLeft: '4px solid var(--accent)' } },
+    h('h2', {}, 'When he sells his own 1st'),
+    h('div', { style: { fontSize: '15px', fontWeight: 600, margin: '2px 0 12px' } }, '👉 ' + take),
+    h('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap' } },
+      tile(A, 'After the season', 'Before the draft, when he knows roughly where it lands', A === top),
+      tile(E, 'A season or more ahead', 'A true future 1st, slot unknown', E === top),
+      tile(D, 'During the season', 'Partway through the year that sets it', D === top)),
+    dur.length ? h('div', { class: 'small muted', style: { marginTop: '10px' } }, 'In-season sales: ' + dur.map(x => `${x.season} 1st, ${x.lg} (${new Date(x.ts).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })})`).join(' · ')) : '',
+    h('div', { class: 'muted small', style: { marginTop: '6px' } }, `${n} times his own 1st left his roster in a trade, across the dynasty leagues read. "During the season" runs Sept 1 to mid-January.`));
 }
 
 // Picks in vs out: made in past rookie drafts with someone else's pick / his pick made by someone else, plus future picks held now
