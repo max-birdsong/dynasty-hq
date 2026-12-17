@@ -741,6 +741,22 @@
 "takes": 3,
 "raw": 4,
 "v": 3
+},
+"e5bfa46e-b9e4-4469-9054-b5220122a8c4": {
+"show": "FantasyPros Dynasty",
+"title": "2027 NFL Draft Stock Watch: Rookie Rankings, Devy Breakouts & Biggest Fallers (Ep. 419)",
+"date": "2026-12-16T17:56:23+00:00",
+"takes": 0,
+"raw": 0,
+"v": 3
+},
+"9787381c-35aa-4059-a91e-ce48223bf228": {
+"show": "Under The Helmet",
+"title": "Broncos and Seahawks' Can't Lose Games, Buccaneers Shake-Up: Week 15 Scoville Scale for NFL Games",
+"date": "2026-12-17T08:14:00+00:00",
+"takes": 0,
+"raw": 3,
+"v": 3
 }
 },
 "takes": [
@@ -3929,19 +3945,17 @@
 "guid": "8df23ab9-e5ae-4bd7-a88b-8b6ae221f1fd"
 }
 ],
-"updated": "2026-12-16T15:23:27.990062+00:00",
+"updated": "2026-12-17T10:58:10.077268+00:00",
 "log": [
-"run 2026-12-16T15:23 model claude-haiku-5-5",
+"run 2026-12-17T10:58 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 193 episodes in feed",
-"Fantasy Footballers Dynasty | 10 Biggest Dynasty Movers of 2026 - Dynasty Fantasy Football: 65 MB, 780 segments in 220s",
-"  -> 3 takes kept of 16",
-"FantasyPros Dynasty: 424 episodes in feed",
+"FantasyPros Dynasty: 425 episodes in feed",
+"FantasyPros Dynasty | 2027 NFL Draft Stock Watch: Rookie Rankings, Devy Breakouts : 53 MB, 1142 segments in 114s",
+"  -> 0 takes kept of 0",
 "Dynasty Nerds: 995 episodes in feed",
-"Dynasty Nerds | The Dynasty Awards | Dynasty Fantasy Football Podcast Ep. 97: 79 MB, 1574 segments in 257s",
-"  -> 2 takes kept of 16",
 "Fantasy Football Today Dynasty: 264 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Fantasy Playoffs, Pitfalls, Mindset Tips with Tim Torch: 23 MB, 327 segments in 81s",
-"  -> 3 takes kept of 4"
+"Under The Helmet | Broncos and Seahawks' Can't Lose Games, Buccaneers Shake-Up:: 28 MB, 316 segments in 57s",
+"  -> 0 takes kept of 3"
 ]
 }
