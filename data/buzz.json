@@ -4121,19 +4121,13 @@
 "guid": "2a2f0878-faec-11f1-8a6a-8f87c9bb666e"
 }
 ],
-"updated": "2026-12-19T10:01:54.404414+00:00",
+"updated": "2026-12-20T10:07:45.811048+00:00",
 "log": [
-"run 2026-12-19T10:01 model claude-haiku-5-5",
+"run 2026-12-20T10:07 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 193 episodes in feed",
 "FantasyPros Dynasty: 426 episodes in feed",
 "Dynasty Nerds: 997 episodes in feed",
-"Dynasty Nerds | What to do With Disappointing 2026 Rookies | Dynasty Fantasy: 38 MB, 449 segments in 96s",
-"  -> 3 takes kept of 14",
 "Fantasy Football Today Dynasty: 265 episodes in feed",
-"Fantasy Football Today Dynasty | Dynasty HB DEEP DIVE- Ashton Jeanty, Zach Charbonnet, Derric: 67 MB, 687 segments in 143s",
-"  -> 0 takes kept of 0",
-"Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Chase Brown, Sean Tucker: Week 15 Pivotal Players: 28 MB, 506 segments in 81s",
-"  -> 0 takes kept of 1"
+"Under The Helmet: 600 episodes in feed"
 ]
 }
