@@ -805,6 +805,14 @@
 "takes": 0,
 "raw": 1,
 "v": 3
+},
+"ff378ae2-8b61-402c-b458-04108ae9f9e6": {
+"show": "Under The Helmet",
+"title": "Blake Corum, Sean Tucker, and the Pivotal Player Review for Week 15",
+"date": "2026-12-21T08:28:00+00:00",
+"takes": 0,
+"raw": 2,
+"v": 3
 }
 },
 "takes": [
@@ -4121,13 +4129,15 @@
 "guid": "2a2f0878-faec-11f1-8a6a-8f87c9bb666e"
 }
 ],
-"updated": "2026-12-20T10:07:45.811048+00:00",
+"updated": "2026-12-21T11:47:49.673058+00:00",
 "log": [
-"run 2026-12-20T10:07 model claude-haiku-5-5",
+"run 2026-12-21T11:47 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 193 episodes in feed",
 "FantasyPros Dynasty: 426 episodes in feed",
 "Dynasty Nerds: 997 episodes in feed",
 "Fantasy Football Today Dynasty: 265 episodes in feed",
-"Under The Helmet: 600 episodes in feed"
+"Under The Helmet: 600 episodes in feed",
+"Under The Helmet | Blake Corum, Sean Tucker, and the Pivotal Player Review for : 20 MB, 244 segments in 67s",
+"  -> 0 takes kept of 2"
 ]
 }
