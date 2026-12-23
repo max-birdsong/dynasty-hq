@@ -837,6 +837,30 @@
 "takes": 0,
 "raw": 0,
 "v": 3
+},
+"b58f7af4-6add-40b7-ae34-78647d706d2d": {
+"show": "Fantasy Footballers Dynasty",
+"title": "2027 Rookie Pick Values + Is Pat Bryant for Real? - Dynasty Fantasy Football",
+"date": "2026-12-23T10:00:00+00:00",
+"takes": 3,
+"raw": 10,
+"v": 3
+},
+"31e58fc4-fe0c-11f1-961a-a76c40c24502": {
+"show": "Dynasty Nerds",
+"title": "1QB Rookie Mock Draft (2 Rounds) | Dynasty Fantasy Football Podcast Ep. 974",
+"date": "2026-12-22T13:42:00+00:00",
+"takes": 0,
+"raw": 0,
+"v": 3
+},
+"cdecf770-47c1-4e23-bddd-9e5a53650f5e": {
+"show": "Under The Helmet",
+"title": "6 Easy Steps to Fixing the NFL with Tim Torch",
+"date": "2026-12-23T08:28:00+00:00",
+"takes": 0,
+"raw": 0,
+"v": 3
 }
 },
 "takes": [
@@ -4231,21 +4255,69 @@
 "audio": "https://pdst.fm/e/chrt.fm/track/GB12G2/traffic.megaphone.fm/DMALLC7866152740.mp3",
 "link": "",
 "guid": "627f46e0-fd5b-11f1-8a2e-43e699469cb2"
+},
+{
+"pid": "9756",
+"player": "Jordan Addison",
+"stance": "buy",
+"quote": "you could probably get for an early second round pick type of guy or get in a startup super late.",
+"t": 2200,
+"price": "early 2nd",
+"price_dir": "pay",
+"speaker": null,
+"show": "Fantasy Footballers Dynasty",
+"episode": "2027 Rookie Pick Values + Is Pat Bryant for Real? - Dynasty Fantasy Football",
+"date": "2026-12-23T10:00:00+00:00",
+"audio": "https://stitcher.simplecastaudio.com/d6cca865-c2a9-4184-9c64-6c7be5fa929a/episodes/e4e587fc-e00d-428b-ac8d-1dad36aa7da7/audio/128/default.mp3?aid=rss_feed&awCollectionId=d6cca865-c2a9-4184-9c64-6c7be5fa929a&awEpisodeId=e4e587fc-e00d-428b-ac8d-1dad36aa7da7&feed=jBmUnkXF",
+"link": "https://www.thefantasyfootballers.com/",
+"guid": "b58f7af4-6add-40b7-ae34-78647d706d2d"
+},
+{
+"pid": "12492",
+"player": "Pat Bryant",
+"stance": "buy",
+"quote": "In terms of rookie picks, I think he's worth a late first round pick. I would pay that.",
+"t": 2809,
+"price": "late 1st",
+"price_dir": "pay",
+"speaker": null,
+"show": "Fantasy Footballers Dynasty",
+"episode": "2027 Rookie Pick Values + Is Pat Bryant for Real? - Dynasty Fantasy Football",
+"date": "2026-12-23T10:00:00+00:00",
+"audio": "https://stitcher.simplecastaudio.com/d6cca865-c2a9-4184-9c64-6c7be5fa929a/episodes/e4e587fc-e00d-428b-ac8d-1dad36aa7da7/audio/128/default.mp3?aid=rss_feed&awCollectionId=d6cca865-c2a9-4184-9c64-6c7be5fa929a&awEpisodeId=e4e587fc-e00d-428b-ac8d-1dad36aa7da7&feed=jBmUnkXF",
+"link": "https://www.thefantasyfootballers.com/",
+"guid": "b58f7af4-6add-40b7-ae34-78647d706d2d"
+},
+{
+"pid": "12481",
+"player": "Cam Skattebo",
+"stance": "sell",
+"quote": "I still think that he's overvalued in terms of his long term value in the NFL.",
+"t": 4068,
+"price": null,
+"price_dir": null,
+"speaker": null,
+"show": "Fantasy Footballers Dynasty",
+"episode": "2027 Rookie Pick Values + Is Pat Bryant for Real? - Dynasty Fantasy Football",
+"date": "2026-12-23T10:00:00+00:00",
+"audio": "https://stitcher.simplecastaudio.com/d6cca865-c2a9-4184-9c64-6c7be5fa929a/episodes/e4e587fc-e00d-428b-ac8d-1dad36aa7da7/audio/128/default.mp3?aid=rss_feed&awCollectionId=d6cca865-c2a9-4184-9c64-6c7be5fa929a&awEpisodeId=e4e587fc-e00d-428b-ac8d-1dad36aa7da7&feed=jBmUnkXF",
+"link": "https://www.thefantasyfootballers.com/",
+"guid": "b58f7af4-6add-40b7-ae34-78647d706d2d"
 }
 ],
-"updated": "2026-12-22T11:35:47.104113+00:00",
+"updated": "2026-12-23T11:28:06.108350+00:00",
 "log": [
-"run 2026-12-22T11:35 model claude-haiku-5-5",
-"Fantasy Footballers Dynasty: 193 episodes in feed",
+"run 2026-12-23T11:28 model claude-haiku-5-5",
+"Fantasy Footballers Dynasty: 194 episodes in feed",
+"Fantasy Footballers Dynasty | 2027 Rookie Pick Values + Is Pat Bryant for Real? - Dynasty : 65 MB, 972 segments in 195s",
+"  -> 3 takes kept of 10",
 "FantasyPros Dynasty: 427 episodes in feed",
-"FantasyPros Dynasty | 2027 Dynasty Rookie MOCK DRAFT! Two Rounds of Expert Picks f: 67 MB, 581 segments in 144s",
-"  -> 0 takes kept of 1",
-"Dynasty Nerds: 998 episodes in feed",
-"Dynasty Nerds | The Biggest Disappointments of the Season | Dynasty Fantasy : 72 MB, 569 segments in 109s",
-"  -> 5 takes kept of 13",
+"Dynasty Nerds: 999 episodes in feed",
+"Dynasty Nerds | 1QB Rookie Mock Draft (2 Rounds) | Dynasty Fantasy Football : 46 MB, 434 segments in 106s",
+"  -> 0 takes kept of 0",
 "Fantasy Football Today Dynasty: 265 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Betting the College Football Playoff, NFL Futures with Paul : 18 MB, 217 segments in 38s",
+"Under The Helmet | 6 Easy Steps to Fixing the NFL with Tim Torch: 27 MB, 602 segments in 80s",
 "  -> 0 takes kept of 0"
 ]
 }
