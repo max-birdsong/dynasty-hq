@@ -861,6 +861,22 @@
 "takes": 0,
 "raw": 0,
 "v": 3
+},
+"c11db3aa-ff34-11f1-abe3-d3d77433ccdb": {
+"show": "Dynasty Nerds",
+"title": "Things We've Learned | Dynasty Fantasy Football Podcast Ep. 975",
+"date": "2026-12-24T00:57:00+00:00",
+"takes": 0,
+"raw": 10,
+"v": 3
+},
+"40f871d0-93dc-4baf-b58e-1574fe73c7d7": {
+"show": "Under The Helmet",
+"title": "Rams on the Brink, Packers Must Win, The Race for 1.01: Week 16 Scoville Scale for NFL Games",
+"date": "2026-12-24T08:23:00+00:00",
+"takes": 0,
+"raw": 4,
+"v": 3
 }
 },
 "takes": [
@@ -4305,19 +4321,17 @@
 "guid": "b58f7af4-6add-40b7-ae34-78647d706d2d"
 }
 ],
-"updated": "2026-12-23T11:28:06.108350+00:00",
+"updated": "2026-12-24T11:28:06.263768+00:00",
 "log": [
-"run 2026-12-23T11:28 model claude-haiku-5-5",
+"run 2026-12-24T11:28 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 194 episodes in feed",
-"Fantasy Footballers Dynasty | 2027 Rookie Pick Values + Is Pat Bryant for Real? - Dynasty : 65 MB, 972 segments in 195s",
-"  -> 3 takes kept of 10",
 "FantasyPros Dynasty: 427 episodes in feed",
-"Dynasty Nerds: 999 episodes in feed",
-"Dynasty Nerds | 1QB Rookie Mock Draft (2 Rounds) | Dynasty Fantasy Football : 46 MB, 434 segments in 106s",
-"  -> 0 takes kept of 0",
+"Dynasty Nerds: 1000 episodes in feed",
+"Dynasty Nerds | Things We've Learned | Dynasty Fantasy Football Podcast Ep. : 63 MB, 1248 segments in 184s",
+"  -> 0 takes kept of 10",
 "Fantasy Football Today Dynasty: 265 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | 6 Easy Steps to Fixing the NFL with Tim Torch: 27 MB, 602 segments in 80s",
-"  -> 0 takes kept of 0"
+"Under The Helmet | Rams on the Brink, Packers Must Win, The Race for 1.01: Week: 29 MB, 655 segments in 108s",
+"  -> 0 takes kept of 4"
 ]
 }
