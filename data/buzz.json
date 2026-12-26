@@ -885,6 +885,22 @@
 "takes": 1,
 "raw": 4,
 "v": 3
+},
+"dfdedb5f-7268-4884-9dca-d66755951b89": {
+"show": "Under The Helmet",
+"title": "George Kittle, Sean Tucker: Week 16 Pivotal Players",
+"date": "2026-12-26T09:27:00+00:00",
+"takes": 0,
+"raw": 0,
+"v": 3
+},
+"1074971d-0abc-4ea8-b98b-fce77922a28e": {
+"show": "Under The Helmet",
+"title": "6 Ways to Fix Fantasy Football with Tim Torch",
+"date": "2026-12-25T14:15:34+00:00",
+"takes": 0,
+"raw": 0,
+"v": 3
 }
 },
 "takes": [
@@ -4345,15 +4361,17 @@
 "guid": "45972e3e-ffb9-11f1-b08b-a39ff0eeb0bb"
 }
 ],
-"updated": "2026-12-25T11:30:45.968526+00:00",
+"updated": "2026-12-26T10:58:19.999791+00:00",
 "log": [
-"run 2026-12-25T11:30 model claude-haiku-5-5",
+"run 2026-12-26T10:58 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 194 episodes in feed",
 "FantasyPros Dynasty: 427 episodes in feed",
 "Dynasty Nerds: 1001 episodes in feed",
-"Dynasty Nerds | End of Year Mailbag | Dynasty Fantasy Football Podcast Ep. 9: 59 MB, 1230 segments in 204s",
-"  -> 1 takes kept of 4",
 "Fantasy Football Today Dynasty: 265 episodes in feed",
-"Under The Helmet: 600 episodes in feed"
+"Under The Helmet: 600 episodes in feed",
+"Under The Helmet | George Kittle, Sean Tucker: Week 16 Pivotal Players: 25 MB, 319 segments in 53s",
+"  -> 0 takes kept of 0",
+"Under The Helmet | 6 Ways to Fix Fantasy Football with Tim Torch: 26 MB, 552 segments in 66s",
+"  -> 0 takes kept of 0"
 ]
 }
