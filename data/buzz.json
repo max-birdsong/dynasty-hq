@@ -909,6 +909,14 @@
 "takes": 0,
 "raw": 3,
 "v": 3
+},
+"4c189b17-3c8d-4f03-a99b-cf8b45a22f51": {
+"show": "Under The Helmet",
+"title": "Brock Purdy vs. Josh Allen, Cade Klubnik, NFL Mock Draft Season: The Best of X",
+"date": "2026-12-29T08:30:00+00:00",
+"takes": 1,
+"raw": 5,
+"v": 3
 }
 },
 "takes": [
@@ -4367,17 +4375,33 @@
 "audio": "https://pdst.fm/e/chrt.fm/track/GB12G2/traffic.megaphone.fm/DMALLC5665302908.mp3",
 "link": "",
 "guid": "45972e3e-ffb9-11f1-b08b-a39ff0eeb0bb"
+},
+{
+"pid": "1339",
+"player": "Zach Ertz",
+"stance": "bust",
+"quote": "He's old, he's slow, he's hanging on, he's on the NFL fringe now, not really super relevant",
+"t": 2469,
+"price": null,
+"price_dir": null,
+"speaker": null,
+"show": "Under The Helmet",
+"episode": "Brock Purdy vs. Josh Allen, Cade Klubnik, NFL Mock Draft Season: The Best of X",
+"date": "2026-12-29T08:30:00+00:00",
+"audio": "https://pscrb.fm/rss/p/mgln.ai/e/1385/injector.simplecastaudio.com/f9bf8f69-2f80-4e8c-b894-36a913357b20/episodes/2d7f5f62-dca4-4372-b2b5-e10ab4596923/audio/128/default.mp3?aid=rss_feed&awCollectionId=f9bf8f69-2f80-4e8c-b894-36a913357b20&awEpisodeId=2d7f5f62-dca4-4372-b2b5-e10ab4596923&feed=iZeauK7Q",
+"link": "https://bleav.com/shows/dynasty-fantasy-football-under-the-helmet/?post_type=gp_podcast_episode&p=1047",
+"guid": "4c189b17-3c8d-4f03-a99b-cf8b45a22f51"
 }
 ],
-"updated": "2026-12-28T13:04:54.975634+00:00",
+"updated": "2026-12-29T12:31:15.462494+00:00",
 "log": [
-"run 2026-12-28T13:04 model claude-haiku-5-5",
+"run 2026-12-29T12:31 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 194 episodes in feed",
 "FantasyPros Dynasty: 427 episodes in feed",
 "Dynasty Nerds: 1001 episodes in feed",
 "Fantasy Football Today Dynasty: 265 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Omarion Hampton, George Kittle, Sean Tucker: Week 16 Pivotal: 26 MB, 304 segments in 90s",
-"  -> 0 takes kept of 3"
+"Under The Helmet | Brock Purdy vs. Josh Allen, Cade Klubnik, NFL Mock Draft Sea: 46 MB, 561 segments in 146s",
+"  -> 1 takes kept of 5"
 ]
 }
