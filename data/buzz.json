@@ -941,6 +941,14 @@
 "takes": 0,
 "raw": 8,
 "v": 3
+},
+"5c92b337-347d-4e6a-a8c4-d05334f11a0a": {
+"show": "Under The Helmet",
+"title": "Deciding the NFC North, Jameis Winston, Cade Klubnik, Massive Point Spreads: Week 17 Scoville Scale for NFL Games",
+"date": "2026-12-31T08:48:00+00:00",
+"takes": 0,
+"raw": 1,
+"v": 3
 }
 },
 "takes": [
@@ -4577,19 +4585,15 @@
 "guid": "fu2L4pY1LkwdPqpSiz05bSv0itEYpZSH"
 }
 ],
-"updated": "2026-12-30T11:52:06.275869+00:00",
+"updated": "2026-12-31T12:18:54.856996+00:00",
 "log": [
-"run 2026-12-30T11:52 model claude-haiku-5-5",
+"run 2026-12-31T12:18 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 195 episodes in feed",
-"Fantasy Footballers Dynasty | Players to Stash for 2027 + Episode 200! - Dynasty Fantasy F: 56 MB, 894 segments in 200s",
-"  -> 7 takes kept of 18",
 "FantasyPros Dynasty: 427 episodes in feed",
 "Dynasty Nerds: 1001 episodes in feed",
 "Fantasy Football Today Dynasty: 266 episodes in feed",
-"Fantasy Football Today Dynasty | 5 Must-Know 2027 Dynasty Prospects + Revisiting the 2026 Roo: 71 MB, 995 segments in 173s",
-"  -> 3 takes kept of 14",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | 10 League-Winning Candidates for 2026 Fantasy Football with : 31 MB, 652 segments in 115s",
-"  -> 0 takes kept of 8"
+"Under The Helmet | Deciding the NFC North, Jameis Winston, Cade Klubnik, Massiv: 23 MB, 292 segments in 47s",
+"  -> 0 takes kept of 1"
 ]
 }
