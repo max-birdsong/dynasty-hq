@@ -949,6 +949,14 @@
 "takes": 0,
 "raw": 1,
 "v": 3
+},
+"1aa5883b-f201-42e1-a186-ac8d57fde887": {
+"show": "Under The Helmet",
+"title": "7 Questionable Quarterbacks' 2027 Starting Probabilities with Tim Torch",
+"date": "2027-01-01T08:53:00+00:00",
+"takes": 0,
+"raw": 7,
+"v": 3
 }
 },
 "takes": [
@@ -4585,15 +4593,15 @@
 "guid": "fu2L4pY1LkwdPqpSiz05bSv0itEYpZSH"
 }
 ],
-"updated": "2026-12-31T12:18:54.856996+00:00",
+"updated": "2027-01-01T12:48:27.088058+00:00",
 "log": [
-"run 2026-12-31T12:18 model claude-haiku-5-5",
+"run 2027-01-01T12:48 model claude-haiku-5-5",
 "Fantasy Footballers Dynasty: 195 episodes in feed",
 "FantasyPros Dynasty: 427 episodes in feed",
 "Dynasty Nerds: 1001 episodes in feed",
 "Fantasy Football Today Dynasty: 266 episodes in feed",
 "Under The Helmet: 600 episodes in feed",
-"Under The Helmet | Deciding the NFC North, Jameis Winston, Cade Klubnik, Massiv: 23 MB, 292 segments in 47s",
-"  -> 0 takes kept of 1"
+"Under The Helmet | 7 Questionable Quarterbacks' 2027 Starting Probabilities wit: 31 MB, 852 segments in 71s",
+"  -> 0 takes kept of 7"
 ]
 }
